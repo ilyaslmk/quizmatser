@@ -1,1 +1,53 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #6c63ff;
+  --primary-dark: #554de0;
+  --secondary: #00c9a7;
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --text: #20243a;
+  --muted: #777d94;
+  --border: #e8eaf2;
+  --success: #16a36a;
+  --danger: #e05260;
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(30, 35, 90, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Cairo', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+}

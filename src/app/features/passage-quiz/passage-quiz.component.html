@@ -1,0 +1,69 @@
+
+<div class="quiz-container">
+
+  @if (quiz(); as q) {
+
+    <header class="quiz-header">
+      <h1>{{ q.titre }}</h1>
+      <p>اختبر معلوماتك وحقق أفضل نتيجة!</p>
+    </header>
+
+    @if (q.questions[indexQuestion()]; as question) {
+
+      <div class="quiz-card">
+
+        <!-- Chronomètre -->
+        <div class="timer"
+             [class.timer-danger]="timerService.tempsRestant() <= 10">
+          <span>⏱️ الوقت المتبقي</span>
+          <strong>{{ timerService.tempsRestant() | number:'1.0-0' }} ثانية</strong>
+        </div>
+
+        @if (timerService.tempsRestant() === 0) {
+          <p class="time-finished">انتهى الوقت! يمكنك الانتقال للسؤال التالي.</p>
+        }
+
+        <div class="progress-info">
+          <span>السؤال {{ indexQuestion() + 1 }} من {{ q.questions.length }}</span>
+          <span>{{ ((indexQuestion() + 1) / q.questions.length * 100) | number:'1.0-0' }}%</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill"
+               [style.width.%]="(indexQuestion() + 1) / q.questions.length * 100">
+          </div>
+        </div>
+
+        <h2>{{ question.enonce }}</h2>
+
+        <div class="answers">
+          @for (reponse of question.reponses; track reponse.id; let i = $index) {
+            <button
+              class="answer-button"
+              [class.selected]="reponses()[indexQuestion()] === i"
+              (click)="choisirReponse(i)"
+              [disabled]="timerService.tempsRestant() === 0">
+              <span>{{ ['A', 'B', 'C', 'D'][i] }}</span>
+              {{ reponse.texte }}
+            </button>
+          }
+        </div>
+
+        <button
+          class="next-button"
+          [disabled]="reponses()[indexQuestion()] === undefined && timerService.tempsRestant() > 0"
+          (click)="questionSuivante()">
+          {{ indexQuestion() === q.questions.length - 1 ? 'Terminer le quiz' : 'Question suivante' }}
+        </button>
+
+      </div>
+    }
+
+  } @else {
+    <div class="loading">
+      <h2>Chargement du quiz...</h2>
+      <p>Veuillez patienter.</p>
+    </div>
+  }
+
+</div>

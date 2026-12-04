@@ -1,0 +1,120 @@
+
+<div class="create-container">
+
+  <header class="page-header">
+    <h1>Créer un nouveau quiz</h1>
+    <p>Partagez vos connaissances et créez votre propre quiz.</p>
+  </header>
+
+  <div class="form-card">
+
+    <h2>Informations du quiz</h2>
+
+    <div class="form-group">
+      <label>Titre du quiz</label>
+      <input
+        type="text"
+        [(ngModel)]="titre"
+        placeholder="Ex: Culture générale">
+    </div>
+
+    <div class="form-group">
+      <label>Catégorie</label>
+      <input
+        type="text"
+        [(ngModel)]="categorie"
+        placeholder="Ex: Informatique">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Difficulté</label>
+        <select [(ngModel)]="difficulte">
+          <option value="facile">Facile</option>
+          <option value="moyen">Moyen</option>
+          <option value="difficile">Difficile</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Temps par question (secondes)</label>
+        <input
+          type="number"
+          [(ngModel)]="tempsParQuestion"
+          min="5">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>Ajouter une question</h2>
+
+    <div class="form-group">
+      <label>Énoncé de la question</label>
+      <textarea
+        [(ngModel)]="enonce"
+        placeholder="Écrivez votre question...">
+      </textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Les quatre réponses</label>
+
+      @for (reponse of reponses; track $index) {
+        <div class="answer-input">
+          <span>{{ ['A', 'B', 'C', 'D'][$index] }}</span>
+
+          <input
+            type="text"
+            [(ngModel)]="reponses[$index]"
+            [placeholder]="'Réponse ' + ($index + 1)">
+
+          <input
+            type="radio"
+            name="bonneReponse"
+            [value]="$index"
+            [(ngModel)]="indexBonneReponse">
+
+          <small>Correcte</small>
+        </div>
+      }
+    </div>
+
+    <button class="add-button" (click)="ajouterQuestion()">
+      + Ajouter cette question
+    </button>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>Questions ajoutées ({{ questions().length }})</h2>
+
+    @for (question of questions(); track question.id; let i = $index) {
+      <div class="question-item">
+        <div>
+          <strong>Question {{ i + 1 }}</strong>
+          <p>{{ question.enonce }}</p>
+        </div>
+
+        <button
+          class="delete-button"
+          (click)="supprimerQuestion(i)">
+          Supprimer
+        </button>
+      </div>
+    } @empty {
+      <p class="empty-message">Aucune question ajoutée pour le moment.</p>
+    }
+
+  </div>
+
+  <button
+    class="save-button"
+    (click)="enregistrerQuiz()">
+    Enregistrer le quiz
+  </button>
+
+</div>

@@ -1,0 +1,112 @@
+
+<div class="results-container">
+
+  @if (resultat(); as r) {
+
+    <div class="results-header">
+      <div class="success-icon">🏆</div>
+      <h1>Résultats du Quiz</h1>
+      <p>Félicitations ! Voici votre performance.</p>
+      <h2>{{ r.quizTitre }}</h2>
+    </div>
+
+    <div class="score-card">
+
+      <div class="score-circle">
+        <strong>{{ r.score }}/{{ r.total }}</strong>
+        <span>Score</span>
+      </div>
+
+      <div class="success-rate">
+        <h2>{{ r.tauxReussite | number:'1.0-0' }}%</h2>
+        <p>Taux de réussite</p>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill"
+             [style.width.%]="r.tauxReussite">
+        </div>
+      </div>
+
+      <h3>
+        @if (r.tauxReussite >= 80) {
+          Excellent travail ! 🌟
+        } @else if (r.tauxReussite >= 50) {
+          Bon travail ! Continuez ! 👏
+        } @else {
+          Ne baissez pas les bras ! 💪
+        }
+      </h3>
+
+    </div>
+
+    <div class="details-card">
+
+      <h2>Récapitulatif des réponses</h2>
+
+      <div class="answers-summary">
+        <div class="correct-count">
+          <span>✓</span>
+            {{ nombreCorrectes(r) }}        </div>
+
+        <div class="incorrect-count">
+          <span>✕</span>
+            {{ nombreIncorrectes(r) }}        </div>
+      </div>
+
+      @for (detail of r.details; track detail.questionId; let i = $index) {
+
+        <div class="question-result"
+             [class.correct]="detail.estCorrecte"
+             [class.incorrect]="!detail.estCorrecte">
+
+          <div class="question-number">
+            Question {{ i + 1 }}
+          </div>
+
+          <div class="answer-status">
+            @if (detail.estCorrecte) {
+              <span>✓ Bonne réponse</span>
+            } @else {
+              <span>✕ Mauvaise réponse</span>
+            }
+          </div>
+
+          <p>
+            Votre réponse :
+            {{ detail.indexChoisi === null
+              ? 'Aucune réponse'
+              : ['A', 'B', 'C', 'D'][detail.indexChoisi] }}
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+    <div class="actions">
+      <button class="replay-button" (click)="rejouer()">
+        ↻ Rejouer
+      </button>
+
+      <button class="catalogue-button" (click)="retourCatalogue()">
+        Retour au catalogue
+      </button>
+    </div>
+
+  } @else {
+
+    <div class="empty-results">
+      <h2> Aucun résultat disponible </h2>
+      <p>Veuillez passer un quiz pour consulter vos résultats.</p>
+
+      <button class="catalogue-button"
+              (click)="retourCatalogue()">
+        Retour au catalogue
+      </button>
+    </div>
+
+  }
+
+</div>
