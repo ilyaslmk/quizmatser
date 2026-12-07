@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 
@@ -10,4 +10,21 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {}
+export class AppComponent {
+
+  readonly modeSombre = signal(false);
+
+  constructor() {
+    const savedTheme = localStorage.getItem('quizmaster-theme');
+    this.modeSombre.set(savedTheme === 'dark');
+  }
+
+  basculerTheme(): void {
+    this.modeSombre.update(value => !value);
+
+    localStorage.setItem(
+      'quizmaster-theme',
+      this.modeSombre() ? 'dark' : 'light'
+    );
+  }
+}

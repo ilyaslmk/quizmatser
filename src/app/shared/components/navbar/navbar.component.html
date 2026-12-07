@@ -1,6 +1,6 @@
-<p>navbar works!</p>
 
 <nav class="navbar">
+
   <a routerLink="/" class="logo">
     <span class="logo-icon">Q</span>
     <span>QuizMaster</span>
@@ -25,7 +25,20 @@
     </a>
   </div>
 
-  <a routerLink="/creer" class="create-btn">
-    + Nouveau quiz
-  </a>
+  <div class="nav-actions">
+
+    <button
+      type="button"
+      class="theme-toggle"
+      (click)="themeChange.emit()"
+    >
+      {{ modeSombre() ? '☀️ Mode clair' : '🌙 Mode sombre' }}
+    </button>
+
+    <a routerLink="/creer" class="create-btn">
+      + Nouveau quiz
+    </a>
+
+  </div>
+
 </nav>
