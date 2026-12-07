@@ -1,6 +1,16 @@
 
 <app-navbar />
-
+<button
+  type="button"
+  class="theme-toggle"
+  (click)="basculerTheme()"
+  [attr.aria-label]="modeSombre() ? 'Mode clair' : 'Mode sombre'"
+>
+  {{ modeSombre() ? '☀️ Mode clair' : '🌙 Mode sombre' }}
+</button>
 <main>
   <router-outlet />
+  <div [class.dark-theme]="modeSombre()">
+  <!-- Contenu actuel de l'application -->
+</div>
 </main>
