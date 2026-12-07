@@ -28,14 +28,24 @@ export class QuizService {
       next: (quizzesJson) => {
         const quizzesLocaux = this.lireStockage();
 
-        this._quizzes.set([
-          ...quizzesJson,
-          ...quizzesLocaux
-        ]);
+        const tousLesQuizzes = new Map<string, Quiz>();
 
+        quizzesJson.forEach(quiz => {
+          tousLesQuizzes.set(quiz.id, quiz);
+        });
+
+        quizzesLocaux.forEach(quiz => {
+          tousLesQuizzes.set(quiz.id, quiz);
+        });
+
+        this._quizzes.set(Array.from(tousLesQuizzes.values()));
         this._chargement.set(false);
       },
+
       error: () => {
+        const quizzesLocaux = this.lireStockage();
+
+        this._quizzes.set(quizzesLocaux);
         this._erreur.set('Impossible de charger les quiz.');
         this._chargement.set(false);
       }
@@ -47,14 +57,25 @@ export class QuizService {
   }
 
   ajouter(quiz: Quiz): void {
-    const nouveauxQuizzes = [...this._quizzes(), quiz];
+    const quizzesActuels = this._quizzes();
+
+    const nouveauxQuizzes = [
+      ...quizzesActuels.filter(q => q.id !== quiz.id),
+      quiz
+    ];
 
     this._quizzes.set(nouveauxQuizzes);
 
     const quizzesLocaux = this.lireStockage();
+
+    const stockageMisAJour = [
+      ...quizzesLocaux.filter(q => q.id !== quiz.id),
+      quiz
+    ];
+
     localStorage.setItem(
       this.cleStockage,
-      JSON.stringify([...quizzesLocaux, quiz])
+      JSON.stringify(stockageMisAJour)
     );
   }
 
@@ -65,7 +86,13 @@ export class QuizService {
   private lireStockage(): Quiz[] {
     try {
       const donnees = localStorage.getItem(this.cleStockage);
-      return donnees ? JSON.parse(donnees) as Quiz[] : [];
+
+      if (!donnees) return [];
+
+      const quizzes = JSON.parse(donnees);
+
+      return Array.isArray(quizzes) ? quizzes : [];
+
     } catch {
       return [];
     }
