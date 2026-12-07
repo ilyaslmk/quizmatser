@@ -18,18 +18,73 @@
     </div>
   }
 
-  @else if (quizService.quizzes().length === 0) {
-    <div class="message">
-      Aucun quiz disponible pour le moment.
-    </div>
-  }
-
   @else {
-    <div class="quiz-grid">
-      @for (quiz of quizService.quizzes(); track quiz.id) {
-        <app-carte-quiz [quiz]="quiz" />
-      }
-    </div>
+
+    <section class="filters">
+
+      <div class="filter-group">
+        <label for="categorie">Catégorie</label>
+
+        <select
+          id="categorie"
+          [value]="categorieSelectionnee()"
+          (change)="changerCategorie($event)"
+        >
+          <option value="">Toutes les catégories</option>
+
+          @for (categorie of categories(); track categorie) {
+            <option [value]="categorie">
+              {{ categorie }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="difficulte">Difficulté</label>
+
+        <select
+          id="difficulte"
+          [value]="difficulteSelectionnee()"
+          (change)="changerDifficulte($event)"
+        >
+          <option value="">Toutes les difficultés</option>
+          <option value="facile">Facile</option>
+          <option value="moyen">Moyen</option>
+          <option value="difficile">Difficile</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="reset-filters"
+        (click)="reinitialiserFiltres()"
+      >
+        Réinitialiser
+      </button>
+
+    </section>
+
+    <p class="results-count">
+      {{ quizzesFiltres().length }} quiz trouvé(s)
+    </p>
+
+    @if (quizzesFiltres().length === 0) {
+      <div class="message">
+        Aucun quiz ne correspond à vos filtres.
+      </div>
+    }
+
+    @else {
+      <div class="quiz-grid">
+
+        @for (quiz of quizzesFiltres(); track quiz.id) {
+          <app-carte-quiz [quiz]="quiz" />
+        }
+
+      </div>
+    }
+
   }
 
 </section>
