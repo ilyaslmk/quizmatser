@@ -160,3 +160,38 @@
     text-align: center;
   }
 }
+
+/* Dark Mode - Accueil */
+
+:host-context(.dark-theme) {
+  .hero {
+    background: linear-gradient(135deg, #1f2937, #252044);
+  }
+
+  .hero-badge {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--primary);
+    border-color: var(--border);
+  }
+
+  .feature-card {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .history-link {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .history-link h2,
+  .history-link p {
+    color: var(--text);
+  }
+}

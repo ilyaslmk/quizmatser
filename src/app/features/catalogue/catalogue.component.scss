@@ -50,7 +50,8 @@
   padding: 14px;
   border: 1px solid #dbe1ef;
   border-radius: 10px;
-  background: white;
+  background: var(--surface);
+color: var(--text);
   font-size: 14px;
 }
 
@@ -65,7 +66,8 @@
 }
 
 .quiz-card {
-  background: white;
+  background: var(--surface);
+  color: var(--text);
   padding: 25px;
   border-radius: 17px;
   border: 1px solid #e5e7eb;
@@ -259,5 +261,72 @@
 
   .reset-filters {
     width: 100%;
+  }
+}
+
+/* ==============================
+   Catalogue - Dark Mode
+================================ */
+
+:host-context(.dark-theme) {
+  .catalogue {
+    background: var(--background);
+    color: var(--text);
+  }
+
+  .catalogue-header h1,
+  .catalogue-header h1 span {
+    color: var(--text);
+  }
+
+  .catalogue-header p {
+    color: var(--muted);
+  }
+
+  .filters {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .filters input,
+  .filters select,
+  .filter-group select {
+    background: var(--input-bg);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .filter-group label {
+    color: var(--text);
+  }
+
+  .quiz-card {
+    background: var(--card-bg);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .quiz-card h2 {
+    color: var(--text);
+  }
+
+  .quiz-info,
+  .message,
+  .results-count {
+    color: var(--muted);
+  }
+
+  .message {
+    background: var(--surface);
+  }
+
+  .reset-filters {
+    background: var(--secondary);
+    color: #c4baff;
+  }
+
+  .reset-filters:hover {
+    background: #433b80;
   }
 }

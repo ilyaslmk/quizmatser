@@ -5,7 +5,7 @@
 
     <header class="quiz-header">
       <h1>{{ q.titre }}</h1>
-      <p>اختبر معلوماتك وحقق أفضل نتيجة!</p>
+      <p>Testez vos connaissances et obtenez le meilleur score !</p>
     </header>
 
     @if (q.questions[indexQuestion()]; as question) {
@@ -15,16 +15,16 @@
         <!-- Chronomètre -->
         <div class="timer"
              [class.timer-danger]="timerService.tempsRestant() <= 10">
-          <span>⏱️ الوقت المتبقي</span>
-          <strong>{{ timerService.tempsRestant() | number:'1.0-0' }} ثانية</strong>
+          <span>⏱️ Temps restant</span>
+          <strong>{{ timerService.tempsRestant() | number:'1.0-0' }} secondes</strong>
         </div>
 
         @if (timerService.tempsRestant() === 0) {
-          <p class="time-finished">انتهى الوقت! يمكنك الانتقال للسؤال التالي.</p>
+          <p class="time-finished">Temps écoulé ! Vous pouvez passer à la question suivante.</p>
         }
 
         <div class="progress-info">
-          <span>السؤال {{ indexQuestion() + 1 }} من {{ q.questions.length }}</span>
+          <span>Question {{ indexQuestion() + 1 }} sur {{ q.questions.length }}</span>
           <span>{{ ((indexQuestion() + 1) / q.questions.length * 100) | number:'1.0-0' }}%</span>
         </div>
 

@@ -2,13 +2,16 @@
 :host {
   display: block;
   font-family: 'Inter', Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
 }
 
 .results-container {
   max-width: 900px;
   margin: 40px auto;
   padding: 20px;
-  color: #263247;
+  color: var(--text);
 }
 
 .results-header {
@@ -23,26 +26,28 @@
 
 .results-header h1 {
   font-size: 32px;
-  color: #263c75;
+  color: var(--text);
   margin-bottom: 10px;
 }
 
 .results-header p {
-  color: #777;
+  color: var(--muted);
   margin-bottom: 15px;
 }
 
 .results-header h2 {
   font-size: 20px;
-  color: #5367a5;
+  color: var(--primary);
 }
 
 .score-card {
-  background: white;
+  background: var(--surface);
+  color: var(--text);
   padding: 35px;
+  border: 1px solid var(--border);
   border-radius: 20px;
   text-align: center;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+  box-shadow: var(--shadow);
   margin-bottom: 30px;
 }
 
@@ -50,7 +55,7 @@
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  border: 10px solid #dce6ff;
+  border: 10px solid var(--secondary);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -60,27 +65,27 @@
 
 .score-circle strong {
   font-size: 32px;
-  color: #4058a5;
+  color: var(--primary);
 }
 
 .score-circle span {
-  color: #777;
+  color: var(--muted);
   margin-top: 5px;
 }
 
 .success-rate h2 {
   font-size: 38px;
-  color: #16a36a;
+  color: var(--success);
   margin-bottom: 5px;
 }
 
 .success-rate p {
-  color: #777;
+  color: var(--muted);
 }
 
 .progress-bar {
   height: 12px;
-  background: #edf0f7;
+  background: var(--border);
   border-radius: 20px;
   overflow: hidden;
   margin: 25px 0;
@@ -88,27 +93,29 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #16a36a, #4fcf91);
+  background: linear-gradient(90deg, var(--success), #4fcf91);
   border-radius: 20px;
   transition: width 0.5s ease;
 }
 
 .score-card h3 {
-  color: #4058a5;
+  color: var(--primary);
   font-size: 20px;
 }
 
 .details-card {
-  background: white;
+  background: var(--surface);
+  color: var(--text);
   padding: 25px;
+  border: 1px solid var(--border);
   border-radius: 18px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow);
 }
 
 .details-card h2 {
   font-size: 23px;
   margin-bottom: 25px;
-  color: #263c75;
+  color: var(--text);
 }
 
 .answers-summary {
@@ -144,15 +151,16 @@
 
 .question-result.correct {
   background: #effaf4;
-  border-color: #16a36a;
+  border-color: var(--success);
 }
 
 .question-result.incorrect {
   background: #fff1f1;
-  border-color: #e34b4b;
+  border-color: var(--danger);
 }
 
 .question-number {
+  color: var(--text);
   font-weight: 700;
   margin-bottom: 10px;
 }
@@ -171,7 +179,7 @@
 }
 
 .question-result p {
-  color: #666;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -195,38 +203,40 @@
 }
 
 .replay-button {
-  background: #4058a5;
+  background: var(--primary);
   color: white;
 }
 
 .replay-button:hover {
-  background: #293f85;
+  background: var(--primary-dark);
   transform: translateY(-2px);
 }
 
 .catalogue-button {
-  background: #e9edfa;
-  color: #4058a5;
+  background: var(--secondary);
+  color: var(--primary);
 }
 
 .catalogue-button:hover {
-  background: #d7dff5;
+  filter: brightness(0.95);
 }
 
 .empty-results {
   text-align: center;
   padding: 70px 20px;
-  background: white;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 18px;
 }
 
 .empty-results h2 {
-  color: #4058a5;
+  color: var(--text);
   margin-bottom: 15px;
 }
 
 .empty-results p {
-  color: #777;
+  color: var(--muted);
   margin-bottom: 25px;
 }
 
@@ -254,5 +264,50 @@
 
   .actions button {
     width: 100%;
+  }
+}
+
+/* Dark Mode */
+
+.dark-theme {
+  .score-card,
+  .details-card,
+  .empty-results {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .results-header h1,
+  .results-header h2,
+  .details-card h2,
+  .empty-results h2,
+  .question-number {
+    color: var(--text);
+  }
+
+  .results-header p,
+  .success-rate p,
+  .score-circle span,
+  .question-result p {
+    color: var(--muted);
+  }
+
+  .question-result.correct {
+    background: #153a2b;
+  }
+
+  .question-result.incorrect {
+    background: #451f29;
+  }
+
+  .correct-count {
+    background: #153a2b;
+    color: #86efac;
+  }
+
+  .incorrect-count {
+    background: #451f29;
+    color: #fca5a5;
   }
 }
