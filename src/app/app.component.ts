@@ -14,8 +14,17 @@ export class AppComponent {
 
   readonly modeSombre = signal(false);
 
-  basculerTheme(): void {
-    this.modeSombre.update(value => !value);
+  constructor() {
+    const savedTheme = localStorage.getItem('quizmaster-theme');
+    this.modeSombre.set(savedTheme === 'dark');
   }
 
+  basculerTheme(): void {
+    this.modeSombre.update(value => !value);
+
+    localStorage.setItem(
+      'quizmaster-theme',
+      this.modeSombre() ? 'dark' : 'light'
+    );
+  }
 }

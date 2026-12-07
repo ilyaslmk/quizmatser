@@ -24,32 +24,31 @@ export class QuizService {
     this._chargement.set(true);
     this._erreur.set(null);
 
-    this.http.get<Quiz[]>('assets/quiz.json').subscribe({
-      next: (quizzesJson) => {
-        const quizzesLocaux = this.lireStockage();
+this.http.get<Quiz[]>('/assets/quiz.json').subscribe({
+  next: (quizzesJson) => {
+    const quizzesLocaux = this.lireStockage();
 
-        const tousLesQuizzes = new Map<string, Quiz>();
+    const tousLesQuizzes = new Map<string, Quiz>();
 
-        quizzesJson.forEach(quiz => {
-          tousLesQuizzes.set(quiz.id, quiz);
-        });
-
-        quizzesLocaux.forEach(quiz => {
-          tousLesQuizzes.set(quiz.id, quiz);
-        });
-
-        this._quizzes.set(Array.from(tousLesQuizzes.values()));
-        this._chargement.set(false);
-      },
-
-      error: () => {
-        const quizzesLocaux = this.lireStockage();
-
-        this._quizzes.set(quizzesLocaux);
-        this._erreur.set('Impossible de charger les quiz.');
-        this._chargement.set(false);
-      }
+    quizzesJson.forEach(quiz => {
+      tousLesQuizzes.set(quiz.id, quiz);
     });
+
+    quizzesLocaux.forEach(quiz => {
+      tousLesQuizzes.set(quiz.id, quiz);
+    });
+
+    this._quizzes.set(Array.from(tousLesQuizzes.values()));
+    this._chargement.set(false);
+  },
+  error: () => {
+    const quizzesLocaux = this.lireStockage();
+    this._quizzes.set(quizzesLocaux);
+    this._erreur.set('Impossible de charger les quiz.');
+    this._chargement.set(false);
+  }
+});
+
   }
 
   getParId(id: string): Quiz | undefined {
