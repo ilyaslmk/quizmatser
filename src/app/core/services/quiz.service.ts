@@ -24,7 +24,7 @@ export class QuizService {
     this._chargement.set(true);
     this._erreur.set(null);
 
-    this.http.get<Quiz[]>('/quiz.json').subscribe({
+    this.http.get<Quiz[]>('assets/quiz.json').subscribe({
       next: (quizzesJson) => {
         const quizzesLocaux = this.lireStockage();
 
