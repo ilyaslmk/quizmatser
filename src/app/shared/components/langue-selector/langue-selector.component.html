@@ -1,1 +1,12 @@
-<p>langue-selector works!</p>
+<div class="langues" role="group" aria-label="Language">
+  @for (code of i18n.langues; track code) {
+    <button
+      type="button"
+      class="langue-btn"
+      [class.active]="i18n.langue() === code"
+      [attr.lang]="code"
+      (click)="choisir(code)">
+      {{ noms[code] }}
+    </button>
+  }
+</div>

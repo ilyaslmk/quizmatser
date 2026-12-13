@@ -1,31 +1,37 @@
-<p>navbar works!</p>
-
 <nav class="navbar">
   <a routerLink="/" class="logo">
-    <span class="logo-icon">Q</span>
+    <span class="logo-icon"><span class="material-symbols-outlined" aria-hidden="true">quiz</span></span>
     <span>QuizMaster</span>
   </a>
 
   <div class="nav-links">
     <a routerLink="/" routerLinkActive="active"
        [routerLinkActiveOptions]="{ exact: true }">
-      Accueil
+      <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      {{ 'nav.accueil' | t }}
     </a>
 
     <a routerLink="/catalogue" routerLinkActive="active">
-      Catalogue
+      <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+      {{ 'nav.catalogue' | t }}
     </a>
 
     <a routerLink="/creer" routerLinkActive="active">
-      Créer un quiz
+      <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+      {{ 'nav.creer' | t }}
     </a>
 
     <a routerLink="/historique" routerLinkActive="active">
-      Historique
+      <span class="material-symbols-outlined" aria-hidden="true">history</span>
+      {{ 'nav.historique' | t }}
     </a>
   </div>
 
-  <a routerLink="/creer" class="create-btn">
-    + Nouveau quiz
-  </a>
+  <div class="nav-actions">
+    <app-langue-selector />
+
+    <a routerLink="/creer" class="create-btn">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span> {{ 'nav.nouveau' | t }}
+    </a>
+  </div>
 </nav>

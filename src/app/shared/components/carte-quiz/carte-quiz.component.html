@@ -4,15 +4,15 @@
   <div class="card-top">
     <span class="category">{{ quiz().categorie }}</span>
     <span class="difficulty" [class]="quiz().difficulte">
-      {{ quiz().difficulte }}
+      {{ 'diff.' + quiz().difficulte | t }}
     </span>
   </div>
 
   <h3>{{ quiz().titre }}</h3>
 
   <div class="card-footer">
-    <span>📝 {{ quiz().questions.length }} Questions</span>
-    <span class="play">Jouer →</span>
+    <span class="count"><span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span> {{ 'carte.questions' | t:{ n: quiz().questions.length } }}</span>
+    <span class="play"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> {{ 'carte.jouer' | t }}</span>
   </div>
 
 </a>

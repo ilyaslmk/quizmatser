@@ -1,3 +1,4 @@
+import { TPipe } from '../../shared/pipes/t.pipe';
 
 import { Component, OnInit, inject } from '@angular/core';
 import { QuizService } from '../../core/services/quiz.service';
@@ -6,7 +7,7 @@ import { CarteQuizComponent } from '../../shared/components/carte-quiz/carte-qui
 @Component({
   selector: 'app-catalogue',
   standalone: true,
-  imports: [CarteQuizComponent],
+  imports: [CarteQuizComponent, TPipe],
   templateUrl: './catalogue.component.html',
   styleUrl: './catalogue.component.scss'
 })

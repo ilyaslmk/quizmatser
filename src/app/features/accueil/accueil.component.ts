@@ -1,3 +1,4 @@
+import { TPipe } from '../../shared/pipes/t.pipe';
 
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -5,7 +6,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-accueil',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, TPipe],
   templateUrl: './accueil.component.html',
   styleUrl: './accueil.component.scss'
 })

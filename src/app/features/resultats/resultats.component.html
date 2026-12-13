@@ -4,9 +4,9 @@
   @if (resultat(); as r) {
 
     <div class="results-header">
-      <div class="success-icon">🏆</div>
-      <h1>Résultats du Quiz</h1>
-      <p>Félicitations ! Voici votre performance.</p>
+      <div class="success-icon"><span class="material-symbols-outlined" aria-hidden="true">emoji_events</span></div>
+      <h1>{{ 'res.titre' | t }}</h1>
+      <p>{{ 'res.felicitations' | t }}</p>
       <h2>{{ r.quizTitre }}</h2>
     </div>
 
@@ -14,12 +14,12 @@
 
       <div class="score-circle">
         <strong>{{ r.score }}/{{ r.total }}</strong>
-        <span>Score</span>
+        <span>{{ 'res.score' | t }}</span>
       </div>
 
       <div class="success-rate">
         <h2>{{ r.tauxReussite | number:'1.0-0' }}%</h2>
-        <p>Taux de réussite</p>
+        <p>{{ 'res.taux' | t }}</p>
       </div>
 
       <div class="progress-bar">
@@ -30,11 +30,11 @@
 
       <h3>
         @if (r.tauxReussite >= 80) {
-          Excellent travail ! 🌟
+          {{ 'res.excellent' | t }}
         } @else if (r.tauxReussite >= 50) {
-          Bon travail ! Continuez ! 👏
+          {{ 'res.bon' | t }}
         } @else {
-          Ne baissez pas les bras ! 💪
+          {{ 'res.courage' | t }}
         }
       </h3>
 
@@ -42,15 +42,15 @@
 
     <div class="details-card">
 
-      <h2>Récapitulatif des réponses</h2>
+      <h2>{{ 'res.recap' | t }}</h2>
 
       <div class="answers-summary">
         <div class="correct-count">
-          <span>✓</span>
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
             {{ nombreCorrectes(r) }}        </div>
 
         <div class="incorrect-count">
-          <span>✕</span>
+          <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
             {{ nombreIncorrectes(r) }}        </div>
       </div>
 
@@ -61,22 +61,21 @@
              [class.incorrect]="!detail.estCorrecte">
 
           <div class="question-number">
-            Question {{ i + 1 }}
+            {{ 'res.question' | t:{ n: i + 1 } }}
           </div>
 
           <div class="answer-status">
             @if (detail.estCorrecte) {
-              <span>✓ Bonne réponse</span>
+              <span>{{ 'res.bonne' | t }}</span>
             } @else {
-              <span>✕ Mauvaise réponse</span>
+              <span>{{ 'res.mauvaise' | t }}</span>
             }
           </div>
 
           <p>
-            Votre réponse :
             {{ detail.indexChoisi === null
-              ? 'Aucune réponse'
-              : ['A', 'B', 'C', 'D'][detail.indexChoisi] }}
+              ? ('res.aucune' | t)
+              : ('res.votre_reponse' | t:{ r: ['A', 'B', 'C', 'D'][detail.indexChoisi] }) }}
           </p>
 
         </div>
@@ -87,23 +86,23 @@
 
     <div class="actions">
       <button class="replay-button" (click)="rejouer()">
-        ↻ Rejouer
+        {{ 'res.rejouer' | t }}
       </button>
 
       <button class="catalogue-button" (click)="retourCatalogue()">
-        Retour au catalogue
+        {{ 'res.catalogue' | t }}
       </button>
     </div>
 
   } @else {
 
     <div class="empty-results">
-      <h2> Aucun résultat disponible </h2>
-      <p>Veuillez passer un quiz pour consulter vos résultats.</p>
+      <h2>{{ 'res.vide_titre' | t }}</h2>
+      <p>{{ 'res.vide_texte' | t }}</p>
 
       <button class="catalogue-button"
               (click)="retourCatalogue()">
-        Retour au catalogue
+        {{ 'res.catalogue' | t }}
       </button>
     </div>
 

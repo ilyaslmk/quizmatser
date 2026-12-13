@@ -3,13 +3,13 @@
 
   <header class="page-header">
     <div>
-      <h1>Historique des quiz</h1>
-      <p>Retrouvez toutes vos tentatives et vos résultats.</p>
+      <h1>{{ 'hist.titre' | t }}</h1>
+      <p>{{ 'hist.sous_titre' | t }}</p>
     </div>
 
     @if (historique().length > 0) {
       <button class="delete-all" (click)="supprimerHistorique()">
-        Supprimer l'historique
+        {{ 'hist.supprimer' | t }}
       </button>
     }
   </header>
@@ -19,12 +19,12 @@
     <div class="stats-card">
       <div class="stat">
         <span>{{ historique().length }}</span>
-        <p>Quiz terminés</p>
+        <p>{{ 'hist.termines' | t }}</p>
     </div>
 
     <div class="stat">
         <span>{{ totalBonnesReponses() }}</span>
-        <p>Bonnes réponses</p>
+        <p>{{ 'hist.bonnes' | t }}</p>
     </div>
     </div>
 
@@ -36,7 +36,7 @@
 
           <div class="history-info">
             <h2>{{ resultat.quizTitre }}</h2>
-            <p>{{ resultat.date | date:'dd/MM/yyyy à HH:mm' }}</p>
+            <p>{{ resultat.date | date:'dd/MM/yyyy HH:mm' }}</p>
             <span class="pseudo">{{ resultat.pseudo }}</span>
           </div>
 
@@ -61,9 +61,9 @@
   } @else {
 
     <div class="empty-history">
-      <h2>Aucun historique</h2>
-      <p>Vous n'avez pas encore terminé de quiz.</p>
-      <a routerLink="/catalogue">Découvrir les quiz</a>
+      <h2>{{ 'hist.vide_titre' | t }}</h2>
+      <p>{{ 'hist.vide_texte' | t }}</p>
+      <a routerLink="/catalogue">{{ 'hist.decouvrir' | t }}</a>
     </div>
 
   }

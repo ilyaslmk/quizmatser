@@ -2,25 +2,25 @@
 <section class="catalogue container">
 
   <header class="catalogue-header">
-    <h1>Catalogue des Quiz</h1>
-    <p>Choisissez un quiz et testez vos connaissances !</p>
+    <h1>{{ 'cat.titre' | t }}</h1>
+    <p>{{ 'cat.sous_titre' | t }}</p>
   </header>
 
   @if (quizService.chargement()) {
     <div class="message">
-      Chargement des quiz...
+      {{ 'cat.chargement' | t }}
     </div>
   }
 
   @else if (quizService.erreur()) {
     <div class="message error">
-      {{ quizService.erreur() }}
+      {{ quizService.erreur()! | t }}
     </div>
   }
 
   @else if (quizService.quizzes().length === 0) {
     <div class="message">
-      Aucun quiz disponible pour le moment.
+      {{ 'cat.vide' | t }}
     </div>
   }
 

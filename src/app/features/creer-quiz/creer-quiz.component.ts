@@ -1,14 +1,16 @@
+import { TPipe } from '../../shared/pipes/t.pipe';
 
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { I18nService } from '../../core/services/i18n.service';
 import { QuizService } from '../../core/services/quiz.service';
 import { Quiz, Question, Difficulte } from '../../shared/models/quiz.model';
 
 @Component({
   selector: 'app-creer-quiz',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, TPipe],
   templateUrl: './creer-quiz.component.html',
   styleUrl: './creer-quiz.component.scss'
 })
@@ -16,6 +18,7 @@ export class CreerQuizComponent {
 
   private quizService = inject(QuizService);
   private router = inject(Router);
+  private i18n = inject(I18nService);
 
   titre = '';
   categorie = '';
@@ -30,7 +33,7 @@ export class CreerQuizComponent {
 
   ajouterQuestion(): void {
     if (!this.enonce.trim() || this.reponses.some(r => !r.trim())) {
-      alert('Veuillez remplir la question et les 4 réponses.');
+      alert(this.i18n.t('creer.err_question'));
       return;
     }
 
@@ -57,7 +60,7 @@ export class CreerQuizComponent {
 
   enregistrerQuiz(): void {
     if (!this.titre.trim() || !this.categorie.trim() || this.questions().length === 0) {
-      alert('Veuillez remplir les informations et ajouter au moins une question.');
+      alert(this.i18n.t('creer.err_infos'));
       return;
     }
 
@@ -72,7 +75,7 @@ export class CreerQuizComponent {
     };
 
     this.quizService.ajouter(quiz);
-    alert('Quiz créé avec succès !');
+    alert(this.i18n.t('creer.ok'));
     this.router.navigate(['/catalogue']);
   }
 }

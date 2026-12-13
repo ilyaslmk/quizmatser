@@ -5,8 +5,33 @@
 
     <header class="quiz-header">
       <h1>{{ q.titre }}</h1>
-      <p>اختبر معلوماتك وحقق أفضل نتيجة!</p>
+      <p>{{ 'quiz.sous_titre' | t }}</p>
     </header>
+
+    @if (!commence()) {
+
+      <div class="quiz-card start-card">
+        <h2>{{ 'quiz.pret' | t }}</h2>
+        <p>{{ 'quiz.pseudo_info' | t }}</p>
+
+        <input
+          class="pseudo-input"
+          type="text"
+          maxlength="20"
+          [placeholder]="'quiz.pseudo_ph' | t"
+          [ngModel]="pseudo()"
+          (ngModelChange)="pseudo.set($event)"
+          (keyup.enter)="demarrerQuiz()">
+
+        <button
+          class="next-button"
+          [disabled]="!pseudo().trim()"
+          (click)="demarrerQuiz()">
+          {{ 'quiz.commencer' | t }}
+        </button>
+      </div>
+
+    } @else {
 
     @if (q.questions[indexQuestion()]; as question) {
 
@@ -15,16 +40,16 @@
         <!-- Chronomètre -->
         <div class="timer"
              [class.timer-danger]="timerService.tempsRestant() <= 10">
-          <span>⏱️ الوقت المتبقي</span>
-          <strong>{{ timerService.tempsRestant() | number:'1.0-0' }} ثانية</strong>
+          <span><span class="material-symbols-outlined" aria-hidden="true">timer</span> {{ 'quiz.temps_restant' | t }}</span>
+          <strong>{{ 'quiz.secondes' | t:{ n: (timerService.tempsRestant() | number:'1.0-0') } }}</strong>
         </div>
 
         @if (timerService.tempsRestant() === 0) {
-          <p class="time-finished">انتهى الوقت! يمكنك الانتقال للسؤال التالي.</p>
+          <p class="time-finished">{{ 'quiz.temps_ecoule' | t }}</p>
         }
 
         <div class="progress-info">
-          <span>السؤال {{ indexQuestion() + 1 }} من {{ q.questions.length }}</span>
+          <span>{{ 'quiz.question_n' | t:{ n: indexQuestion() + 1, total: q.questions.length } }}</span>
           <span>{{ ((indexQuestion() + 1) / q.questions.length * 100) | number:'1.0-0' }}%</span>
         </div>
 
@@ -40,9 +65,10 @@
           @for (reponse of question.reponses; track reponse.id; let i = $index) {
             <button
               class="answer-button"
-              [class.selected]="reponses()[indexQuestion()] === i"
+              [class.correct]="verrouille() && i === question.indexBonneReponse"
+              [class.wrong]="valide() && reponses()[indexQuestion()] === i && i !== question.indexBonneReponse"
               (click)="choisirReponse(i)"
-              [disabled]="timerService.tempsRestant() === 0">
+              [disabled]="verrouille()">
               <span>{{ ['A', 'B', 'C', 'D'][i] }}</span>
               {{ reponse.texte }}
             </button>
@@ -51,18 +77,20 @@
 
         <button
           class="next-button"
-          [disabled]="reponses()[indexQuestion()] === undefined && timerService.tempsRestant() > 0"
+          [disabled]="!verrouille()"
           (click)="questionSuivante()">
-          {{ indexQuestion() === q.questions.length - 1 ? 'Terminer le quiz' : 'Question suivante' }}
+          {{ (indexQuestion() === q.questions.length - 1 ? 'quiz.terminer' : 'quiz.suivante') | t }}
         </button>
 
       </div>
     }
 
+    }
+
   } @else {
     <div class="loading">
-      <h2>Chargement du quiz...</h2>
-      <p>Veuillez patienter.</p>
+      <h2>{{ 'quiz.chargement' | t }}</h2>
+      <p>{{ 'quiz.patienter' | t }}</p>
     </div>
   }
 

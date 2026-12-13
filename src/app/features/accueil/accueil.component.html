@@ -1,54 +1,46 @@
-
 <main class="accueil">
-
   <section class="hero">
-    <span class="hero-badge">🎓 Bienvenue sur QuizMaster</span>
+    <div>
+      <h1>{{ 'accueil.titre1' | t }} <span>{{ 'accueil.titre2' | t }}</span></h1>
+      <p>{{ 'accueil.texte' | t }}</p>
+      <div class="hero-actions">
+        <a routerLink="/catalogue" class="btn-primary">{{ 'accueil.btn_decouvrir' | t }}</a>
+        <a routerLink="/creer" class="btn-secondary">{{ 'accueil.btn_creer' | t }}</a>
+      </div>
+    </div>
 
-    <h1>
-      Testez vos connaissances
-      <span>et relevez le défi !</span>
-    </h1>
-
-    <p>
-      Découvrez des quiz passionnants, créez vos propres questionnaires
-      et améliorez vos connaissances tout en vous amusant.
-    </p>
-
-    <div class="hero-actions">
-      <a routerLink="/catalogue" class="btn-primary">
-        Découvrir les quiz →
-      </a>
-
-      <a routerLink="/creer" class="btn-secondary">
-        + Créer un quiz
-      </a>
+    <!-- Aperçu décoratif d'une question corrigée -->
+    <div class="preview" dir="ltr" aria-hidden="true">
+      <div class="preview-bar"><span>quiz.js</span><span class="pill">00:18</span></div>
+      <code>console.log(typeof []);</code>
+      <ul>
+        <li>"array"</li>
+        <li class="good">"object" <span class="material-symbols-outlined">check_circle</span></li>
+        <li>"list"</li>
+      </ul>
     </div>
   </section>
 
-  <section class="features">
-    <article class="feature-card">
-      <span>📚</span>
-      <h3>Explorer</h3>
-      <p>Découvrez plusieurs quiz dans différentes catégories.</p>
-    </article>
+  <dl class="stats">
+    <div><dt>3</dt><dd>{{ 'accueil.s1' | t }}</dd></div>
+    <div><dt dir="ltr">30 s</dt><dd>{{ 'accueil.s2' | t }}</dd></div>
+    <div><dt>3</dt><dd>{{ 'accueil.s3' | t }}</dd></div>
+  </dl>
 
-    <article class="feature-card">
-      <span>✏️</span>
-      <h3>Créer</h3>
-      <p>Créez vos propres quiz et partagez vos connaissances.</p>
-    </article>
-
-    <article class="feature-card">
-      <span>🏆</span>
-      <h3>Progresser</h3>
-      <p>Suivez vos résultats et améliorez vos performances.</p>
-    </article>
-  </section>
+  <!-- Parcours en trois étapes -->
+  <ol class="journey">
+    @for (n of [1, 2, 3]; track n) {
+      <li>
+        <span class="step">{{ n }}</span>
+        <h3>{{ 'accueil.f' + n + '_titre' | t }}</h3>
+        <p>{{ 'accueil.f' + n + '_texte' | t }}</p>
+      </li>
+    }
+  </ol>
 
   <section class="history-link">
-    <h2>Suivez votre progression</h2>
-    <p>Consultez vos anciennes parties et vos résultats.</p>
-    <a routerLink="/historique">Voir mon historique →</a>
+    <h2>{{ 'accueil.prog_titre' | t }}</h2>
+    <p>{{ 'accueil.prog_texte' | t }}</p>
+    <a routerLink="/historique">{{ 'accueil.prog_lien' | t }}</a>
   </section>
-
 </main>

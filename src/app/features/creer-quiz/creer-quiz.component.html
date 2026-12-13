@@ -2,42 +2,42 @@
 <div class="create-container">
 
   <header class="page-header">
-    <h1>Créer un nouveau quiz</h1>
-    <p>Partagez vos connaissances et créez votre propre quiz.</p>
+    <h1>{{ 'creer.titre' | t }}</h1>
+    <p>{{ 'creer.sous_titre' | t }}</p>
   </header>
 
   <div class="form-card">
 
-    <h2>Informations du quiz</h2>
+    <h2>{{ 'creer.infos' | t }}</h2>
 
     <div class="form-group">
-      <label>Titre du quiz</label>
+      <label>{{ 'creer.label_titre' | t }}</label>
       <input
         type="text"
         [(ngModel)]="titre"
-        placeholder="Ex: Culture générale">
+        [placeholder]="'creer.ph_titre' | t">
     </div>
 
     <div class="form-group">
-      <label>Catégorie</label>
+      <label>{{ 'creer.label_cat' | t }}</label>
       <input
         type="text"
         [(ngModel)]="categorie"
-        placeholder="Ex: Informatique">
+        [placeholder]="'creer.ph_cat' | t">
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label>Difficulté</label>
+        <label>{{ 'creer.label_diff' | t }}</label>
         <select [(ngModel)]="difficulte">
-          <option value="facile">Facile</option>
-          <option value="moyen">Moyen</option>
-          <option value="difficile">Difficile</option>
+          <option value="facile">{{ 'diff.facile' | t }}</option>
+          <option value="moyen">{{ 'diff.moyen' | t }}</option>
+          <option value="difficile">{{ 'diff.difficile' | t }}</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label>Temps par question (secondes)</label>
+        <label>{{ 'creer.label_temps' | t }}</label>
         <input
           type="number"
           [(ngModel)]="tempsParQuestion"
@@ -49,18 +49,18 @@
 
   <div class="form-card">
 
-    <h2>Ajouter une question</h2>
+    <h2>{{ 'creer.ajouter_q' | t }}</h2>
 
     <div class="form-group">
-      <label>Énoncé de la question</label>
+      <label>{{ 'creer.label_enonce' | t }}</label>
       <textarea
         [(ngModel)]="enonce"
-        placeholder="Écrivez votre question...">
+        [placeholder]="'creer.ph_enonce' | t">
       </textarea>
     </div>
 
     <div class="form-group">
-      <label>Les quatre réponses</label>
+      <label>{{ 'creer.label_reps' | t }}</label>
 
       @for (reponse of reponses; track $index) {
         <div class="answer-input">
@@ -69,7 +69,7 @@
           <input
             type="text"
             [(ngModel)]="reponses[$index]"
-            [placeholder]="'Réponse ' + ($index + 1)">
+            [placeholder]="'creer.rep_ph' | t:{ n: $index + 1 }">
 
           <input
             type="radio"
@@ -77,36 +77,36 @@
             [value]="$index"
             [(ngModel)]="indexBonneReponse">
 
-          <small>Correcte</small>
+          <small>{{ 'creer.correcte' | t }}</small>
         </div>
       }
     </div>
 
     <button class="add-button" (click)="ajouterQuestion()">
-      + Ajouter cette question
+      {{ 'creer.btn_ajouter' | t }}
     </button>
 
   </div>
 
   <div class="form-card">
 
-    <h2>Questions ajoutées ({{ questions().length }})</h2>
+    <h2>{{ 'creer.ajoutees' | t:{ n: questions().length } }}</h2>
 
     @for (question of questions(); track question.id; let i = $index) {
       <div class="question-item">
         <div>
-          <strong>Question {{ i + 1 }}</strong>
+          <strong>{{ 'creer.question' | t:{ n: i + 1 } }}</strong>
           <p>{{ question.enonce }}</p>
         </div>
 
         <button
           class="delete-button"
           (click)="supprimerQuestion(i)">
-          Supprimer
+          {{ 'creer.supprimer' | t }}
         </button>
       </div>
     } @empty {
-      <p class="empty-message">Aucune question ajoutée pour le moment.</p>
+      <p class="empty-message">{{ 'creer.aucune' | t }}</p>
     }
 
   </div>
@@ -114,7 +114,7 @@
   <button
     class="save-button"
     (click)="enregistrerQuiz()">
-    Enregistrer le quiz
+    {{ 'creer.enregistrer' | t }}
   </button>
 
 </div>

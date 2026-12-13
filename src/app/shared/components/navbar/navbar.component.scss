@@ -1,76 +1,16 @@
-
-.navbar {
-  height: 75px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  font-family: Arial, sans-serif;
+.navbar { margin: 12px; border-radius: 99px; box-shadow: 0 10px 30px -22px var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 500; }
+.logo-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px 12px 12px 2px; background: var(--ink); color: var(--accent); }
+.nav-links { display: flex; gap: 4px;
+  a { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; color: var(--muted); font-weight: 500; }
+  a.active { background: var(--ink); color: #fff; } }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.create-btn { display: flex; gap: 6px; padding: 8px 16px; border-radius: 999px; background: var(--primary); color: #fff; }
+/* Mobile: Material bottom navigation bar */
+@media (max-width: 1040px) {
+  .navbar { flex-wrap: wrap; border-radius: 20px; margin: 8px; }
+  .create-btn { display: none; }
+  .nav-links { position: fixed; z-index: 10; inset: auto 0 0 0; justify-content: space-around; background: var(--surface); border-top: 1px solid var(--border); padding: 6px;
+    a { flex: 1; flex-direction: column; gap: 2px; padding: 4px; font-size: .7rem; text-align: center; border-radius: 12px; } }
 }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #172554;
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.logo-icon {
-  background: #4f46e5;
-  color: white;
-  padding: 9px 13px;
-  border-radius: 10px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #64748b;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: #4f46e5;
-}
-
-.create-btn {
-  background: #4f46e5;
-  color: white;
-  padding: 12px 18px;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.create-btn:hover {
-  background: #3730a3;
-}
-
-@media (max-width: 700px) {
-  .navbar {
-    height: auto;
-    padding: 18px;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-
-  .nav-links {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
-  .create-btn {
-    display: none;
-  }
-}
+.nav-links a, .create-btn, .logo { white-space: nowrap; }

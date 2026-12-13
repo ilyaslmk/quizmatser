@@ -1,3 +1,4 @@
+import { TPipe } from '../../shared/pipes/t.pipe';
 
 import {
   Component,
@@ -5,10 +6,12 @@ import {
   OnDestroy,
   inject,
   signal,
+  computed,
   effect
 } from '@angular/core';
 
 import { DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { QuizService } from '../../core/services/quiz.service';
@@ -17,7 +20,7 @@ import { Resultat, Quiz } from '../../shared/models/quiz.model';
 @Component({
   selector: 'app-passage-quiz',
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, FormsModule, TPipe],
   templateUrl: './passage-quiz.component.html',
   styleUrl: './passage-quiz.component.scss'
 })
@@ -34,6 +37,14 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
 
   indexQuestion = signal(0);
   reponses = signal<number[]>([]);
+
+  pseudo = signal(localStorage.getItem('quizmaster.pseudo') ?? '');
+  commence = signal(false);
+  valide = signal(false);
+
+  verrouille = computed(
+    () => this.valide() || this.timerService.tempsRestant() === 0
+  );
 
   constructor() {
 
@@ -56,7 +67,7 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
       const q = this.quiz();
       const index = this.indexQuestion();
 
-      if (!q || !q.questions[index]) return;
+      if (!this.commence() || !q || !q.questions[index]) return;
 
       this.timerService.demarrer(
         q.tempsParQuestion || 30
@@ -76,12 +87,26 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
     this.quizService.charger();
   }
 
+  demarrerQuiz(): void {
+    const nom = this.pseudo().trim();
+
+    if (!nom) return;
+
+    localStorage.setItem('quizmaster.pseudo', nom);
+    this.commence.set(true);
+  }
+
   choisirReponse(index: number): void {
+    if (this.verrouille()) return;
+
     const nouvelles = [...this.reponses()];
 
     nouvelles[this.indexQuestion()] = index;
 
     this.reponses.set(nouvelles);
+
+    this.valide.set(true);
+    this.timerService.stop();
   }
 
   
@@ -91,6 +116,7 @@ questionSuivante(): void {
   if (!q) return;
 
   this.timerService.stop();
+  this.valide.set(false);
 
   if (this.indexQuestion() < q.questions.length - 1) {
     this.indexQuestion.update(i => i + 1);
@@ -120,7 +146,7 @@ terminerQuiz(): void {
     id: crypto.randomUUID(),
     quizId: q.id,
     quizTitre: q.titre,
-    pseudo: 'Joueur',
+    pseudo: this.pseudo().trim() || 'Joueur',
     score: score,
     total: q.questions.length,
     tauxReussite: (score / q.questions.length) * 100,

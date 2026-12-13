@@ -1,53 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
-
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
-
+/* Design system: Material style, one blue, flat surfaces */
 :root {
-  --primary: #6c63ff;
-  --primary-dark: #554de0;
-  --secondary: #00c9a7;
-  --background: #f7f8fc;
-  --surface: #ffffff;
-  --text: #20243a;
-  --muted: #777d94;
-  --border: #e8eaf2;
-  --success: #16a36a;
-  --danger: #e05260;
-  --radius: 16px;
-  --shadow: 0 8px 30px rgba(30, 35, 90, 0.07);
+  --primary: #0a6c7d; --primary-dark: #075260; --tonal: #d5f1ef; --ink: #07283b; --accent: #c6f36b; --aqua: #7de2d1;
+  --background: #f1f8f9; --surface: #fff; --text: #07283b; --muted: #4d6674;
+  --border: #d3e4e8; --success: #146c2e; --danger: #b3261e; --radius: 20px;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, Cairo, sans-serif; background: linear-gradient(#dff1fb, var(--background) 420px) no-repeat var(--background); color: var(--text); line-height: 1.5; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+a { text-decoration: none; color: inherit; }
+h1, h2, h3 { font-family: 'Space Grotesk', Cairo, sans-serif; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; line-height: 1.2; }
+h2 { font-size: 1.25rem; font-weight: 500; }
+h3 { font-size: 1.05rem; font-weight: 500; }
+.material-symbols-outlined { font-size: 20px; vertical-align: middle; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.container, .accueil, .create-container, .historique-container, .quiz-container, .results-container {
+  width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 96px;
 }
-
-body {
-  font-family: 'Inter', 'Cairo', sans-serif;
-  background: var(--background);
-  color: var(--text);
-  min-height: 100vh;
+.create-container, .historique-container, .quiz-container, .results-container { max-width: 720px; }
+:is(.form-card, .quiz-card, .score-card, .details-card, .history-card, .stats-card) {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-top: 16px;
 }
-
-button, input, select, textarea {
-  font: inherit;
+:is(.btn-primary, .btn-secondary, .next-button, .save-button, .add-button, .replay-button, .catalogue-button, .delete-all, .delete-button, .history-link a, .empty-history a) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 24px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--primary); font-weight: 500;
 }
-
-button {
-  cursor: pointer;
+body :is(.btn-primary, .next-button, .save-button, .replay-button) { background: var(--primary); border-color: var(--primary); color: #fff; }
+body :is(.delete-all, .delete-button) { color: var(--danger); }
+input:not([type=radio]), select, textarea {
+  width: 100%; min-width: 0; padding: 12px; background: var(--surface); border: 1px solid #80868b; border-radius: 6px;
 }
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.container {
-  width: min(1200px, 92%);
-  margin: auto;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+.progress-bar { height: 6px; background: var(--tonal); border-radius: 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); }
+.form-card, .quiz-card, .details-card { box-shadow: 0 18px 40px -28px rgba(7, 40, 59, .45); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

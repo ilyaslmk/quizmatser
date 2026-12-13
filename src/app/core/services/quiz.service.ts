@@ -36,7 +36,7 @@ export class QuizService {
         this._chargement.set(false);
       },
       error: () => {
-        this._erreur.set('Impossible de charger les quiz.');
+        this._erreur.set('cat.erreur');
         this._chargement.set(false);
       }
     });

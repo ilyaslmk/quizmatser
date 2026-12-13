@@ -1,3 +1,4 @@
+import { TPipe } from '../../shared/pipes/t.pipe';
 
 import { Component, OnInit, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
@@ -7,7 +8,7 @@ import { Resultat } from '../../shared/models/quiz.model';
 @Component({
   selector: 'app-resultats',
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, TPipe],
   templateUrl: './resultats.component.html',
   styleUrl: './resultats.component.scss'
 })

@@ -1,3 +1,4 @@
+import { TPipe } from '../../shared/pipes/t.pipe';
 import { Component, OnInit, signal, computed } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';import { RouterLink } from '@angular/router';
 import { Resultat } from '../../shared/models/quiz.model';
@@ -5,7 +6,7 @@ import { Resultat } from '../../shared/models/quiz.model';
 @Component({
   selector: 'app-historique',
   standalone: true,
-  imports: [DatePipe, DecimalPipe, RouterLink],  templateUrl: './historique.component.html',
+  imports: [DatePipe, DecimalPipe, RouterLink, TPipe],  templateUrl: './historique.component.html',
   styleUrl: './historique.component.scss'
 })
 export class HistoriqueComponent implements OnInit {
