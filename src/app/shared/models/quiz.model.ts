@@ -3,6 +3,9 @@ export type Difficulte = 'facile' | 'moyen' | 'difficile';
 
 export type LangueCode = 'ar' | 'fr' | 'en';
 
+// TD = correction après chaque réponse ; Examen = aucune correction, résultats à la fin
+export type ModeQuiz = 'td' | 'examen';
+
 export interface Reponse {
   id: number;
   texte: string;
@@ -41,6 +44,7 @@ export interface Resultat {
   tauxReussite: number;
   date: string;
   details: DetailReponse[];
+  mode?: ModeQuiz;
 }
 
 export interface EntreeClassement {

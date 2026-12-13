@@ -94,5 +94,14 @@
   "lang.label": "Language",
   "accueil.s1": "ready-made quizzes",
   "accueil.s2": "per question",
-  "accueil.s3": "languages"
+  "accueil.s3": "languages",
+  "cat.section_examen": "Exam",
+  "cat.section_td": "Practice sets (TD)",
+  "exam.titre": "Final exam",
+  "exam.categorie": "All categories",
+  "exam.badge": "Exam",
+  "quiz.mode_td": "Practice mode: the correction is shown after each answer.",
+  "quiz.mode_examen": "Exam mode: no correction during the test, results are shown at the end.",
+  "nav.examen": "Exam",
+  "accueil.btn_examen": "Take the exam"
 }

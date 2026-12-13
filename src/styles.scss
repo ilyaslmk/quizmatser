@@ -35,4 +35,10 @@ input:not([type=radio]), select, textarea {
 .progress-bar { height: 6px; background: var(--tonal); border-radius: 6px; overflow: hidden; }
 .progress-fill { height: 100%; background: var(--primary); }
 .form-card, .quiz-card, .details-card { box-shadow: 0 18px 40px -28px rgba(7, 40, 59, .45); }
+/* Animation à chaque changement de page (le composant de la route suit le <router-outlet>) */
+router-outlet + * { display: block; animation: pageIn .45s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(18px); } }
+/* Les barres de progression se remplissent depuis 0 */
+.progress-fill { animation: barGrow .9s ease both; }
+@keyframes barGrow { from { width: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

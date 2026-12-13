@@ -18,12 +18,12 @@
 
     <div class="stats-card">
       <div class="stat">
-        <span>{{ historique().length }}</span>
+        <span [appCompteur]="historique().length"></span>
         <p>{{ 'hist.termines' | t }}</p>
     </div>
 
     <div class="stat">
-        <span>{{ totalBonnesReponses() }}</span>
+        <span [appCompteur]="totalBonnesReponses()"></span>
         <p>{{ 'hist.bonnes' | t }}</p>
     </div>
     </div>
@@ -37,7 +37,7 @@
           <div class="history-info">
             <h2>{{ resultat.quizTitre }}</h2>
             <p>{{ resultat.date | date:'dd/MM/yyyy HH:mm' }}</p>
-            <span class="pseudo">{{ resultat.pseudo }}</span>
+            <span class="pseudo">{{ resultat.pseudo }}@if (resultat.mode === 'examen') { · {{ 'exam.badge' | t }} }</span>
           </div>
 
           <div class="score-info">

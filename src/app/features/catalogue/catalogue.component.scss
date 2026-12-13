@@ -3,3 +3,6 @@
 .message { padding: 24px; text-align: center; color: var(--muted); }
 .error { color: var(--danger); }
 .quiz-grid > * { min-width: 0; }
+.section-title { margin: 24px 0 12px; }
+.quiz-grid > * { animation: cardIn .45s ease both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(16px); } }

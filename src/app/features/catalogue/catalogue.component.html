@@ -25,9 +25,17 @@
   }
 
   @else {
+    @if (quizService.examen(); as examen) {
+      <h2 class="section-title">{{ 'cat.section_examen' | t }}</h2>
+      <div class="quiz-grid">
+        <app-carte-quiz [quiz]="examen" mode="examen" />
+      </div>
+    }
+
+    <h2 class="section-title">{{ 'cat.section_td' | t }}</h2>
     <div class="quiz-grid">
-      @for (quiz of quizService.quizzes(); track quiz.id) {
-        <app-carte-quiz [quiz]="quiz" />
+      @for (quiz of quizService.quizzes(); track quiz.id; let i = $index) {
+        <app-carte-quiz [quiz]="quiz" [style.--i]="i" />
       }
     </div>
   }

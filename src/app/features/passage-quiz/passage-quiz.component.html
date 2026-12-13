@@ -13,6 +13,10 @@
       <div class="quiz-card start-card">
         <h2>{{ 'quiz.pret' | t }}</h2>
         <p>{{ 'quiz.pseudo_info' | t }}</p>
+        <p class="mode-info">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ estExamen() ? 'assignment' : 'school' }}</span>
+          {{ (estExamen() ? 'quiz.mode_examen' : 'quiz.mode_td') | t }}
+        </p>
 
         <input
           class="pseudo-input"
@@ -44,7 +48,7 @@
           <strong>{{ 'quiz.secondes' | t:{ n: (timerService.tempsRestant() | number:'1.0-0') } }}</strong>
         </div>
 
-        @if (timerService.tempsRestant() === 0) {
+        @if (timerService.tempsRestant() === 0 && !estExamen()) {
           <p class="time-finished">{{ 'quiz.temps_ecoule' | t }}</p>
         }
 
@@ -59,6 +63,9 @@
           </div>
         </div>
 
+        <!-- Re-créé à chaque question => l'animation de transition se rejoue -->
+        @for (num of [indexQuestion()]; track num) {
+        <div class="question-anim">
         <h2>{{ question.enonce }}</h2>
 
         <div class="answers">
@@ -67,6 +74,7 @@
               class="answer-button"
               [class.correct]="verrouille() && i === question.indexBonneReponse"
               [class.wrong]="valide() && reponses()[indexQuestion()] === i && i !== question.indexBonneReponse"
+              [class.selected]="estExamen() && reponses()[indexQuestion()] === i"
               (click)="choisirReponse(i)"
               [disabled]="verrouille()">
               <span>{{ ['A', 'B', 'C', 'D'][i] }}</span>
@@ -74,10 +82,12 @@
             </button>
           }
         </div>
+        </div>
+        }
 
         <button
           class="next-button"
-          [disabled]="!verrouille()"
+          [disabled]="!peutContinuer()"
           (click)="questionSuivante()">
           {{ (indexQuestion() === q.questions.length - 1 ? 'quiz.terminer' : 'quiz.suivante') | t }}
         </button>

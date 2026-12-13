@@ -6,6 +6,7 @@
       <div class="hero-actions">
         <a routerLink="/catalogue" class="btn-primary">{{ 'accueil.btn_decouvrir' | t }}</a>
         <a routerLink="/creer" class="btn-secondary">{{ 'accueil.btn_creer' | t }}</a>
+        <a routerLink="/examen" class="btn-secondary">{{ 'accueil.btn_examen' | t }}</a>
       </div>
     </div>
 
@@ -22,9 +23,9 @@
   </section>
 
   <dl class="stats">
-    <div><dt>3</dt><dd>{{ 'accueil.s1' | t }}</dd></div>
-    <div><dt dir="ltr">30 s</dt><dd>{{ 'accueil.s2' | t }}</dd></div>
-    <div><dt>3</dt><dd>{{ 'accueil.s3' | t }}</dd></div>
+    <div><dt [appCompteur]="3"></dt><dd>{{ 'accueil.s1' | t }}</dd></div>
+    <div><dt dir="ltr" [appCompteur]="30" suffixe=" s"></dt><dd>{{ 'accueil.s2' | t }}</dd></div>
+    <div><dt [appCompteur]="3"></dt><dd>{{ 'accueil.s3' | t }}</dd></div>
   </dl>
 
   <!-- Parcours en trois étapes -->

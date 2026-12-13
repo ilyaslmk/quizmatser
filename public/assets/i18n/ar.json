@@ -94,5 +94,14 @@
   "lang.label": "اللغة",
   "accueil.s1": "اختبارات جاهزة",
   "accueil.s2": "لكل سؤال",
-  "accueil.s3": "لغات"
+  "accueil.s3": "لغات",
+  "cat.section_examen": "الامتحان",
+  "cat.section_td": "سلاسل التمارين (TD)",
+  "exam.titre": "الامتحان النهائي",
+  "exam.categorie": "جميع الفئات",
+  "exam.badge": "امتحان",
+  "quiz.mode_td": "وضع التمارين: يظهر التصحيح بعد كل إجابة.",
+  "quiz.mode_examen": "وضع الامتحان: لا يوجد تصحيح أثناء الاختبار، وتظهر النتائج في النهاية.",
+  "nav.examen": "الامتحان",
+  "accueil.btn_examen": "اجتياز الامتحان"
 }

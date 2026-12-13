@@ -7,7 +7,7 @@
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 .create-btn { display: flex; gap: 6px; padding: 8px 16px; border-radius: 999px; background: var(--primary); color: #fff; }
 /* Mobile: Material bottom navigation bar */
-@media (max-width: 1040px) {
+@media (max-width: 1200px) {
   .navbar { flex-wrap: wrap; border-radius: 20px; margin: 8px; }
   .create-btn { display: none; }
   .nav-links { position: fixed; z-index: 10; inset: auto 0 0 0; justify-content: space-around; background: var(--surface); border-top: 1px solid var(--border); padding: 6px;

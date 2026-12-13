@@ -7,7 +7,8 @@ import {
   inject,
   signal,
   computed,
-  effect
+  effect,
+  untracked
 } from '@angular/core';
 
 import { DecimalPipe } from '@angular/common';
@@ -16,7 +17,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { QuizService } from '../../core/services/quiz.service';
 import { TimerService } from '../../core/services/timer.service';
-import { Resultat, Quiz } from '../../shared/models/quiz.model';
+import { Resultat, Quiz, ModeQuiz } from '../../shared/models/quiz.model';
 @Component({
   selector: 'app-passage-quiz',
   standalone: true,
@@ -32,6 +33,10 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
 
   timerService = inject(TimerService);
 
+  // 'td' (correction après chaque réponse) ou 'examen' (pas de correction)
+  mode = signal<ModeQuiz>(this.route.snapshot.data['mode'] === 'examen' ? 'examen' : 'td');
+  estExamen = computed(() => this.mode() === 'examen');
+
   quiz = signal<Quiz | undefined>(undefined);
   quizId = signal<string | null>(null);
 
@@ -42,9 +47,13 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
   commence = signal(false);
   valide = signal(false);
 
+  // En examen, on ne verrouille jamais : pas de correction, on peut changer de réponse
   verrouille = computed(
-    () => this.valide() || this.timerService.tempsRestant() === 0
+    () => !this.estExamen() && (this.valide() || this.timerService.tempsRestant() === 0)
   );
+
+  // Bouton « Suivant » : TD = après avoir répondu ; examen = toujours possible
+  peutContinuer = computed(() => this.estExamen() || this.verrouille());
 
   constructor() {
 
@@ -52,6 +61,15 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
     effect(() => {
       const id = this.quizId();
       const quizzes = this.quizService.quizzes();
+      const examen = this.quizService.examen();
+
+      if (this.estExamen()) {
+        // L'examen est construit une seule fois (évite de relancer le chrono si la langue change)
+        if (examen && !untracked(() => this.quiz())) {
+          this.quiz.set(examen);
+        }
+        return;
+      }
 
       if (!id) return;
 
@@ -69,21 +87,37 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
 
       if (!this.commence() || !q || !q.questions[index]) return;
 
-      this.timerService.demarrer(
+      untracked(() => this.timerService.demarrer(
         q.tempsParQuestion || 30
-      );
+      ));
+    });
+
+    // Examen : quand le temps est écoulé, on passe automatiquement à la question suivante
+    effect(() => {
+      const temps = this.timerService.tempsRestant();
+
+      if (temps === 0) {
+        untracked(() => {
+          if (this.estExamen() && this.commence()) {
+            this.questionSuivante();
+          }
+        });
+      }
     });
   }
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    if (!this.estExamen()) {
+      const id = this.route.snapshot.paramMap.get('id');
 
-    if (!id) {
-      this.router.navigate(['/catalogue']);
-      return;
+      if (!id) {
+        this.router.navigate(['/catalogue']);
+        return;
+      }
+
+      this.quizId.set(id);
     }
 
-    this.quizId.set(id);
     this.quizService.charger();
   }
 
@@ -105,8 +139,12 @@ export class PassageQuizComponent implements OnInit, OnDestroy {
 
     this.reponses.set(nouvelles);
 
-    this.valide.set(true);
-    this.timerService.stop();
+    // TD : on valide tout de suite et on affiche la correction.
+    // Examen : on enregistre juste le choix (modifiable), sans correction.
+    if (!this.estExamen()) {
+      this.valide.set(true);
+      this.timerService.stop();
+    }
   }
 
   
@@ -151,7 +189,8 @@ terminerQuiz(): void {
     total: q.questions.length,
     tauxReussite: (score / q.questions.length) * 100,
     date: new Date().toISOString(),
-    details: details
+    details: details,
+    mode: this.mode()
   };
 
   // Sauvegarder le résultat courant

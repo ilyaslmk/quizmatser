@@ -1,11 +1,15 @@
 
-<a class="quiz-card" [routerLink]="['/quiz', quiz().id]">
+<a class="quiz-card" [routerLink]="mode() === 'examen' ? ['/examen'] : ['/quiz', quiz().id]">
 
   <div class="card-top">
     <span class="category">{{ quiz().categorie }}</span>
-    <span class="difficulty" [class]="quiz().difficulte">
-      {{ 'diff.' + quiz().difficulte | t }}
-    </span>
+    @if (mode() === 'examen') {
+      <span class="difficulty difficile">{{ 'exam.badge' | t }}</span>
+    } @else {
+      <span class="difficulty" [class]="quiz().difficulte">
+        {{ 'diff.' + quiz().difficulte | t }}
+      </span>
+    }
   </div>
 
   <h3>{{ quiz().titre }}</h3>

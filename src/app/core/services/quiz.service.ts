@@ -1,7 +1,8 @@
 
-import { Injectable, Signal, signal } from '@angular/core';
+import { Injectable, Signal, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Quiz } from '../../shared/models/quiz.model';
+import { Quiz, Question } from '../../shared/models/quiz.model';
+import { I18nService } from './i18n.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +18,29 @@ export class QuizService {
   readonly erreur: Signal<string | null> = this._erreur.asReadonly();
 
   private readonly cleStockage = 'quizmaster.quizzes';
+  private readonly i18n = inject(I18nService);
+
+  // Examen = toutes les questions de tous les quiz (toutes les catégories), renumérotées.
+  readonly examen: Signal<Quiz | undefined> = computed(() => {
+    const quizzes = this._quizzes();
+
+    if (quizzes.length === 0) return undefined;
+
+    let numero = 0;
+    const questions: Question[] = quizzes.flatMap(quiz =>
+      quiz.questions.map(question => ({ ...question, id: ++numero }))
+    );
+
+    return {
+      id: 'examen',
+      titre: this.i18n.t('exam.titre'),
+      categorie: this.i18n.t('exam.categorie'),
+      difficulte: 'difficile',
+      tempsParQuestion: 30,
+      questions,
+      creeParUtilisateur: false
+    };
+  });
 
   constructor(private readonly http: HttpClient) {}
 

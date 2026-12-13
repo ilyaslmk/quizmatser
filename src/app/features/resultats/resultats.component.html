@@ -13,12 +13,12 @@
     <div class="score-card">
 
       <div class="score-circle">
-        <strong>{{ r.score }}/{{ r.total }}</strong>
+        <strong><span [appCompteur]="r.score"></span>/{{ r.total }}</strong>
         <span>{{ 'res.score' | t }}</span>
       </div>
 
       <div class="success-rate">
-        <h2>{{ r.tauxReussite | number:'1.0-0' }}%</h2>
+        <h2><span [appCompteur]="r.tauxReussite"></span>%</h2>
         <p>{{ 'res.taux' | t }}</p>
       </div>
 
@@ -47,11 +47,13 @@
       <div class="answers-summary">
         <div class="correct-count">
           <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-            {{ nombreCorrectes(r) }}        </div>
+            <span [appCompteur]="nombreCorrectes(r)"></span>
+        </div>
 
         <div class="incorrect-count">
           <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
-            {{ nombreIncorrectes(r) }}        </div>
+            <span [appCompteur]="nombreIncorrectes(r)"></span>
+        </div>
       </div>
 
       @for (detail of r.details; track detail.questionId; let i = $index) {

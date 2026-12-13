@@ -27,6 +27,13 @@ export const routes: Routes = [
         .then(m => m.PassageQuizComponent)
   },
   {
+    path: 'examen',
+    data: { mode: 'examen' },
+    loadComponent: () =>
+      import('./features/passage-quiz/passage-quiz.component')
+        .then(m => m.PassageQuizComponent)
+  },
+  {
     path: 'resultats',
     loadComponent: () =>
       import('./features/resultats/resultats.component')

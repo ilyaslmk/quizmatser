@@ -94,5 +94,14 @@
   "lang.label": "Langue",
   "accueil.s1": "quiz prêts à jouer",
   "accueil.s2": "par question",
-  "accueil.s3": "langues"
+  "accueil.s3": "langues",
+  "cat.section_examen": "Examen",
+  "cat.section_td": "Séries TD",
+  "exam.titre": "Examen final",
+  "exam.categorie": "Toutes les catégories",
+  "exam.badge": "Examen",
+  "quiz.mode_td": "Mode TD : la correction s'affiche après chaque réponse.",
+  "quiz.mode_examen": "Mode Examen : aucune correction pendant le test, les résultats s'affichent à la fin.",
+  "nav.examen": "Examen",
+  "accueil.btn_examen": "Passer l'examen"
 }

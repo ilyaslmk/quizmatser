@@ -1,14 +1,14 @@
 import { TPipe } from '../../shared/pipes/t.pipe';
 
 import { Component, OnInit, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { Resultat } from '../../shared/models/quiz.model';
+import { CompteurDirective } from '../../shared/directives/compteur.directive';
 @Component({
   selector: 'app-resultats',
   standalone: true,
-  imports: [DecimalPipe, TPipe],
+  imports: [TPipe, CompteurDirective],
   templateUrl: './resultats.component.html',
   styleUrl: './resultats.component.scss'
 })
@@ -36,7 +36,11 @@ export class ResultatsComponent implements OnInit {
     const resultat = this.resultat();
 
     if (resultat) {
-      this.router.navigate(['/quiz', resultat.quizId]);
+      if (resultat.mode === 'examen') {
+        this.router.navigate(['/examen']);
+      } else {
+        this.router.navigate(['/quiz', resultat.quizId]);
+      }
     }
   }
 
