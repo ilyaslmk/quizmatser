@@ -1,0 +1,99 @@
+
+<section class="catalogue container">
+
+  <header class="catalogue-header">
+    <h1>{{ "Catalogue des Quiz" | t }}</h1>
+    <p>Choisissez un quiz et testez vos connaissances !</p>
+  </header>
+
+  @if (quizService.chargement()) {
+    <div class="message">
+      Chargement des quiz...
+    </div>
+  }
+
+  @else if (quizService.erreur()) {
+    <div class="message error">
+      {{ quizService.erreur() }}
+    </div>
+  }
+
+  @else {
+
+    <section class="filters">
+
+      <div class="filter-group">
+        <label for="type">Type</label>
+        <select id="type" [value]="typeSelectionne()" (change)="typeSelectionne.set($any($event.target).value)">
+          <option value="">TD + Exam</option>
+          <option value="td">TD</option>
+          <option value="exam">Exam</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="categorie">{{ "Catégorie" | t }}</label>
+
+        <select
+          id="categorie"
+          [value]="categorieSelectionnee()"
+          (change)="changerCategorie($event)"
+        >
+          <option value="">{{ "Toutes les catégories" | t }}</option>
+
+          @for (categorie of categories(); track categorie) {
+            <option [value]="categorie">
+              {{ categorie }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="difficulte">{{ "Difficulté" | t }}</label>
+
+        <select
+          id="difficulte"
+          [value]="difficulteSelectionnee()"
+          (change)="changerDifficulte($event)"
+        >
+          <option value="">{{ "Toutes les difficultés" | t }}</option>
+          <option value="facile">{{ "Facile" | t }}</option>
+          <option value="moyen">{{ "Moyen" | t }}</option>
+          <option value="difficile">{{ "Difficile" | t }}</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="reset-filters"
+        (click)="reinitialiserFiltres()"
+      >
+        {{ "Réinitialiser" | t }}
+      </button>
+
+    </section>
+
+    <p class="results-count">
+      {{ quizzesFiltres().length }} quiz trouvé(s)
+    </p>
+
+    @if (quizzesFiltres().length === 0) {
+      <div class="message">
+        Aucun quiz ne correspond à vos filtres.
+      </div>
+    }
+
+    @else {
+      <div class="quiz-grid">
+
+        @for (quiz of quizzesFiltres(); track quiz.id) {
+          <app-carte-quiz [quiz]="quiz" />
+        }
+
+      </div>
+    }
+
+  }
+
+</section>

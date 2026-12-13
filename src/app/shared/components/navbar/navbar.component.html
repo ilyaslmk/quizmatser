@@ -1,0 +1,37 @@
+
+<nav class="navbar">
+
+  <a routerLink="/" class="logo">
+    <span class="logo-icon">Q</span>
+    <span>QuizMaster</span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ "Accueil" | t }}</a>
+    @if (auth.user()?.role === 'etudiant') {
+    <a routerLink="/etudiant/catalogue" routerLinkActive="active">{{ "Catalogue" | t }}</a>
+    <a routerLink="/etudiant/historique" routerLinkActive="active">{{ "Historique" | t }}</a>
+    } @else if (auth.user()?.role === 'enseignant') {
+    <a routerLink="/enseignant/resultats" routerLinkActive="active">{{ "Espace enseignant" | t }}</a>
+    <a routerLink="/enseignant/creer-quiz" routerLinkActive="active">{{ "Créer un quiz" | t }}</a>
+    }
+  </div>
+
+  <div class="nav-actions">
+    <app-langue-selector />
+    <button
+      type="button"
+      class="theme-toggle"
+      (click)="themeChange.emit()"
+    >
+      {{ (modeSombre() ? '☀️ Mode clair' : '🌙 Mode sombre') | t }}
+    </button>
+    @if (auth.user(); as u) {
+      <bdi>{{ u.nom }}</bdi>
+      <button type="button" class="theme-toggle" (click)="quitter()">{{ "Déconnexion" | t }}</button>
+    } @else {
+      <a routerLink="/login" class="create-btn">{{ "Se connecter" | t }}</a>
+    }
+  </div>
+
+</nav>

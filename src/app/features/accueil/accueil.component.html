@@ -1,0 +1,54 @@
+
+<main class="accueil">
+
+  <section class="hero">
+    <span class="hero-badge">{{ "🎓 Bienvenue sur QuizMaster" | t }}</span>
+
+    <h1>
+      Testez vos connaissances
+      <span>et relevez le défi !</span>
+    </h1>
+
+    <p>
+      Découvrez des quiz passionnants, créez vos propres questionnaires
+      et améliorez vos connaissances tout en vous amusant.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/etudiant/catalogue" class="btn-primary">
+        {{ "Découvrir les quiz →" | t }}
+      </a>
+
+      <a routerLink="/enseignant/creer-quiz" class="btn-secondary">
+        {{ "+ Créer un quiz" | t }}
+      </a>
+    </div>
+  </section>
+
+  <section class="features">
+    <article class="feature-card">
+      <span>📚</span>
+      <h3>{{ "Explorer" | t }}</h3>
+      <p>Découvrez plusieurs quiz dans différentes catégories.</p>
+    </article>
+
+    <article class="feature-card">
+      <span>✏️</span>
+      <h3>{{ "Créer" | t }}</h3>
+      <p>Créez vos propres quiz et partagez vos connaissances.</p>
+    </article>
+
+    <article class="feature-card">
+      <span>🏆</span>
+      <h3>{{ "Progresser" | t }}</h3>
+      <p>Suivez vos résultats et améliorez vos performances.</p>
+    </article>
+  </section>
+
+  <section class="history-link">
+    <h2>Suivez votre progression</h2>
+    <p>Consultez vos anciennes parties et vos résultats.</p>
+    <a routerLink="/etudiant/historique">{{ "Voir mon historique →" | t }}</a>
+  </section>
+
+</main>

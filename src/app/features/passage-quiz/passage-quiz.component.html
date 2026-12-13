@@ -1,0 +1,90 @@
+
+<div class="quiz-container">
+
+  @if (quiz(); as q) {
+
+    <header class="quiz-header">
+      <h1>{{ q.titre }}</h1>
+      <p>Testez vos connaissances et obtenez le meilleur score !</p>
+    </header>
+
+    @if (dejaPasse()) {
+      <div class="quiz-card"><p>Examen déjà soumis.</p></div>
+    } @else if (!pseudo()) {
+      <div class="quiz-card">
+        <app-pseudo-form (valider)="commencer($event)" />
+        <app-classement [quizId]="q.id" />
+      </div>
+    } @else {
+    @if (q.questions[indexQuestion()]; as question) {
+
+      <div class="quiz-card">
+
+        <!-- Chronomètre -->
+        <div class="timer"
+             [class.timer-danger]="timerService.tempsRestant() <= 10">
+          <span>{{ "⏱️ Temps restant" | t }}</span>
+          <strong>{{ timerService.tempsRestant() | number:'1.0-0' }} secondes</strong>
+        </div>
+
+        @if (timerService.tempsRestant() === 0) {
+          <p class="time-finished">Temps écoulé ! Vous pouvez passer à la question suivante.</p>
+        }
+
+        @if (!estExam()) { <p>Score : <bdi>{{ score() }} / {{ q.questions.length }}</bdi></p> }
+        <div class="progress-info">
+          <span>Question {{ indexQuestion() + 1 }} sur {{ q.questions.length }}</span>
+          <span>{{ ((indexQuestion() + 1) / q.questions.length * 100) | number:'1.0-0' }}%</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill"
+               [style.width.%]="(indexQuestion() + 1) / q.questions.length * 100">
+          </div>
+        </div>
+
+        <h2>{{ question.enonce }}</h2>
+
+        <div class="answers">
+          @for (reponse of question.reponses; track reponse.id; let i = $index) {
+            <button
+              class="answer-button"
+              [class.selected]="reponses()[indexQuestion()] === i"
+              [class.correct]="corrige() && i === question.indexBonneReponse"
+              [class.wrong]="reponses()[indexQuestion()] === i && i !== question.indexBonneReponse"
+              (click)="choisirReponse(i)"
+              [disabled]="estExam() && timerService.tempsRestant() === 0">
+              <span>{{ ['A', 'B', 'C', 'D'][i] }}</span>
+              {{ reponse.texte }}
+            </button>
+          }
+        </div>
+
+        @if (corrige()) {
+          <p><strong>{{ (reponses()[indexQuestion()] === question.indexBonneReponse ? "✓ Bonne réponse" : "✕ Mauvaise réponse") | t }}</strong> : {{ question.reponses[question.indexBonneReponse].texte }}</p>
+          @if (question.explication) { <p>{{ question.explication }}</p> }
+        }
+        @if (confirmation()) { <p class="time-finished">Cliquez à nouveau pour soumettre définitivement.</p> }
+        @if (!estExam() && indexQuestion() > 0) {
+          <button class="next-button" (click)="precedente()">Question précédente</button>
+        }
+
+        <button
+          class="next-button"
+          [disabled]="estExam() && reponses()[indexQuestion()] === undefined && timerService.tempsRestant() > 0"
+          (click)="questionSuivante()">
+          {{ indexQuestion() === q.questions.length - 1 ? 'Terminer le quiz' : 'Question suivante' }}
+        </button>
+
+      </div>
+    }
+
+  }
+  } @else {
+    <div class="loading">
+      <h2>Chargement du quiz...</h2>
+      <p>Veuillez patienter.</p>
+    </div>
+  }
+
+</div>

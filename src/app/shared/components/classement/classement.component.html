@@ -1,0 +1,4 @@
+<h3>{{ "Classement (Top 5)" | t }}</h3>
+<ol>
+  @for (e of top(); track e.date) { <li><bdi>{{ e.pseudo }}</bdi> : <bdi>{{ e.score }}/{{ e.total }}</bdi></li> }
+</ol>

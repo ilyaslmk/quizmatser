@@ -1,0 +1,12 @@
+<div [class.dark-theme]="modeSombre()">
+
+  <app-navbar
+    [modeSombre]="modeSombre()"
+    (themeChange)="basculerTheme()"
+  />
+
+  <main>
+    <router-outlet />
+  </main>
+
+</div>
