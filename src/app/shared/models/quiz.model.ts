@@ -13,6 +13,10 @@ export interface Question {
   enonce: string;
   reponses: Reponse[];
   indexBonneReponse: number;
+<<<<<<< HEAD
+=======
+  explication?: string;
+>>>>>>> feature/mohamed
 }
 
 export interface Quiz {
@@ -23,12 +27,23 @@ export interface Quiz {
   tempsParQuestion: number;
   questions: Question[];
   creeParUtilisateur: boolean;
+<<<<<<< HEAD
+=======
+  type?: 'td' | 'exam'; // absent = td
+>>>>>>> feature/mohamed
 }
 
 export interface DetailReponse {
   questionId: number;
   indexChoisi: number | null;
   estCorrecte: boolean;
+<<<<<<< HEAD
+=======
+  enonce?: string;
+  reponseChoisie?: string;
+  bonneReponse?: string;
+  explication?: string;
+>>>>>>> feature/mohamed
 }
 
 export interface Resultat {
@@ -36,6 +51,10 @@ export interface Resultat {
   quizId: string;
   quizTitre: string;
   pseudo: string;
+<<<<<<< HEAD
+=======
+  email?: string;
+>>>>>>> feature/mohamed
   score: number;
   total: number;
   tauxReussite: number;

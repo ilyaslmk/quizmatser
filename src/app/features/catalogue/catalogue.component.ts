@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import { TPipe } from '../../core/services/i18n.service';
+>>>>>>> feature/mohamed
 
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { QuizService } from '../../core/services/quiz.service';
@@ -6,7 +10,11 @@ import { CarteQuizComponent } from '../../shared/components/carte-quiz/carte-qui
 @Component({
   selector: 'app-catalogue',
   standalone: true,
+<<<<<<< HEAD
   imports: [CarteQuizComponent],
+=======
+  imports: [TPipe, CarteQuizComponent],
+>>>>>>> feature/mohamed
   templateUrl: './catalogue.component.html',
   styleUrl: './catalogue.component.scss'
 })
@@ -16,6 +24,10 @@ export class CatalogueComponent implements OnInit {
 
   readonly categorieSelectionnee = signal('');
   readonly difficulteSelectionnee = signal('');
+<<<<<<< HEAD
+=======
+  readonly typeSelectionne = signal('');
+>>>>>>> feature/mohamed
 
   readonly categories = computed(() => {
     const categories = this.quizService.quizzes()
@@ -35,7 +47,12 @@ export class CatalogueComponent implements OnInit {
         !this.difficulteSelectionnee() ||
         quiz.difficulte === this.difficulteSelectionnee();
 
+<<<<<<< HEAD
       return correspondCategorie && correspondDifficulte;
+=======
+      return correspondCategorie && correspondDifficulte &&
+        (!this.typeSelectionne() || (quiz.type ?? 'td') === this.typeSelectionne());
+>>>>>>> feature/mohamed
     });
   });
 
@@ -56,5 +73,9 @@ export class CatalogueComponent implements OnInit {
   reinitialiserFiltres(): void {
     this.categorieSelectionnee.set('');
     this.difficulteSelectionnee.set('');
+<<<<<<< HEAD
+=======
+    this.typeSelectionne.set('');
+>>>>>>> feature/mohamed
   }
 }

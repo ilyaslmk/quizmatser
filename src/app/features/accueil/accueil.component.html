@@ -2,7 +2,11 @@
 <main class="accueil">
 
   <section class="hero">
+<<<<<<< HEAD
     <span class="hero-badge">🎓 Bienvenue sur QuizMaster</span>
+=======
+    <span class="hero-badge">{{ "🎓 Bienvenue sur QuizMaster" | t }}</span>
+>>>>>>> feature/mohamed
 
     <h1>
       Testez vos connaissances
@@ -15,12 +19,21 @@
     </p>
 
     <div class="hero-actions">
+<<<<<<< HEAD
       <a routerLink="/catalogue" class="btn-primary">
         Découvrir les quiz →
       </a>
 
       <a routerLink="/creer" class="btn-secondary">
         + Créer un quiz
+=======
+      <a routerLink="/etudiant/catalogue" class="btn-primary">
+        {{ "Découvrir les quiz →" | t }}
+      </a>
+
+      <a routerLink="/enseignant/creer-quiz" class="btn-secondary">
+        {{ "+ Créer un quiz" | t }}
+>>>>>>> feature/mohamed
       </a>
     </div>
   </section>
@@ -28,19 +41,31 @@
   <section class="features">
     <article class="feature-card">
       <span>📚</span>
+<<<<<<< HEAD
       <h3>Explorer</h3>
+=======
+      <h3>{{ "Explorer" | t }}</h3>
+>>>>>>> feature/mohamed
       <p>Découvrez plusieurs quiz dans différentes catégories.</p>
     </article>
 
     <article class="feature-card">
       <span>✏️</span>
+<<<<<<< HEAD
       <h3>Créer</h3>
+=======
+      <h3>{{ "Créer" | t }}</h3>
+>>>>>>> feature/mohamed
       <p>Créez vos propres quiz et partagez vos connaissances.</p>
     </article>
 
     <article class="feature-card">
       <span>🏆</span>
+<<<<<<< HEAD
       <h3>Progresser</h3>
+=======
+      <h3>{{ "Progresser" | t }}</h3>
+>>>>>>> feature/mohamed
       <p>Suivez vos résultats et améliorez vos performances.</p>
     </article>
   </section>
@@ -48,7 +73,11 @@
   <section class="history-link">
     <h2>Suivez votre progression</h2>
     <p>Consultez vos anciennes parties et vos résultats.</p>
+<<<<<<< HEAD
     <a routerLink="/historique">Voir mon historique →</a>
+=======
+    <a routerLink="/etudiant/historique">{{ "Voir mon historique →" | t }}</a>
+>>>>>>> feature/mohamed
   </section>
 
 </main>

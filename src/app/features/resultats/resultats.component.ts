@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import { TPipe } from '../../core/services/i18n.service';
+>>>>>>> feature/mohamed
 
 import { Component, OnInit, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
@@ -7,7 +11,11 @@ import { Resultat } from '../../shared/models/quiz.model';
 @Component({
   selector: 'app-resultats',
   standalone: true,
+<<<<<<< HEAD
   imports: [DecimalPipe],
+=======
+  imports: [TPipe, DecimalPipe],
+>>>>>>> feature/mohamed
   templateUrl: './resultats.component.html',
   styleUrl: './resultats.component.scss'
 })
@@ -35,12 +43,20 @@ export class ResultatsComponent implements OnInit {
     const resultat = this.resultat();
 
     if (resultat) {
+<<<<<<< HEAD
       this.router.navigate(['/quiz', resultat.quizId]);
+=======
+      this.router.navigate(['/etudiant/passage-quiz', resultat.quizId]);
+>>>>>>> feature/mohamed
     }
   }
 
   retourCatalogue(): void {
+<<<<<<< HEAD
     this.router.navigate(['/catalogue']);
+=======
+    this.router.navigate(['/etudiant/catalogue']);
+>>>>>>> feature/mohamed
   }
   nombreCorrectes(r: Resultat): number {
   return r.details.filter(d => d.estCorrecte).length;

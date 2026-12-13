@@ -21,6 +21,7 @@ export class QuizService {
   constructor(private readonly http: HttpClient) {}
 
   charger(): void {
+<<<<<<< HEAD
     this._chargement.set(true);
     this._erreur.set(null);
 
@@ -49,6 +50,30 @@ this.http.get<Quiz[]>('/assets/quiz.json').subscribe({
   }
 });
 
+=======
+    this._erreur.set(null);
+    if (localStorage.getItem('quizmaster.init')) {
+      this._quizzes.set(this.lireStockage());
+      return;
+    }
+    this._chargement.set(true);
+    this.http.get<Quiz[]>('/assets/quiz.json').subscribe({
+      next: json => {
+        const tous = new Map([...json, ...this.lireStockage()].map(q => [q.id, q]));
+        const supprimes: string[] = JSON.parse(localStorage.getItem('quizmaster.supprimes') || '[]');
+        supprimes.forEach(id => tous.delete(id));
+        localStorage.setItem(this.cleStockage, JSON.stringify([...tous.values()]));
+        localStorage.setItem('quizmaster.init', '1');
+        this._quizzes.set([...tous.values()]);
+        this._chargement.set(false);
+      },
+      error: () => {
+        this._quizzes.set(this.lireStockage());
+        this._erreur.set('Impossible de charger les quiz.');
+        this._chargement.set(false);
+      }
+    });
+>>>>>>> feature/mohamed
   }
 
   getParId(id: string): Quiz | undefined {
@@ -78,6 +103,14 @@ this.http.get<Quiz[]>('/assets/quiz.json').subscribe({
     );
   }
 
+<<<<<<< HEAD
+=======
+  supprimer(id: string): void {
+    localStorage.setItem(this.cleStockage, JSON.stringify(this.lireStockage().filter(q => q.id !== id)));
+    this._quizzes.update(l => l.filter(q => q.id !== id));
+  }
+
+>>>>>>> feature/mohamed
   genererId(): string {
     return crypto.randomUUID();
   }

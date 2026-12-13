@@ -1,1 +1,23 @@
+<<<<<<< HEAD
 <p>langue-selector works!</p>
+=======
+<div class="lang-dropdown">
+  <!-- Bouton principal -->
+  <button type="button" class="lang-btn" (click)="toggleDropdown()">
+    <img [src]="currentLang.flag" [alt]="currentLang.nom" class="flag-img" />
+    <span>{{ currentLang.nom }}</span>
+    <span class="arrow" [class.open]="isOpen()">▼</span>
+  </button>
+
+  <!-- Liste des choix -->
+  <ul class="lang-menu" *ngIf="isOpen()">
+    <li 
+      *ngFor="let lang of langues"
+      (click)="selectLang(lang.code)"
+      [class.active]="i18n.langue() === lang.code">
+      <img [src]="lang.flag" [alt]="lang.nom" class="flag-img" />
+      <span>{{ lang.nom }}</span>
+    </li>
+  </ul>
+</div>
+>>>>>>> feature/mohamed

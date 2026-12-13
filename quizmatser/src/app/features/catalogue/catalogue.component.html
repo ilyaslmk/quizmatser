@@ -1,0 +1,35 @@
+
+<section class="catalogue container">
+
+  <header class="catalogue-header">
+    <h1>Catalogue des Quiz</h1>
+    <p>Choisissez un quiz et testez vos connaissances !</p>
+  </header>
+
+  @if (quizService.chargement()) {
+    <div class="message">
+      Chargement des quiz...
+    </div>
+  }
+
+  @else if (quizService.erreur()) {
+    <div class="message error">
+      {{ quizService.erreur() }}
+    </div>
+  }
+
+  @else if (quizService.quizzes().length === 0) {
+    <div class="message">
+      Aucun quiz disponible pour le moment.
+    </div>
+  }
+
+  @else {
+    <div class="quiz-grid">
+      @for (quiz of quizService.quizzes(); track quiz.id) {
+        <app-carte-quiz [quiz]="quiz" />
+      }
+    </div>
+  }
+
+</section>

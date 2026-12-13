@@ -1,0 +1,78 @@
+
+:host {
+  display: block;
+}
+
+.quiz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+  color: var(--text);
+  min-height: 190px;
+}
+
+.quiz-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(30, 35, 90, 0.12);
+}
+
+.card-top,
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.category {
+  color: var(--primary);
+  background: #eeedff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.difficulty {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.facile {
+  background: #e2f8ed;
+  color: #168451;
+}
+
+.moyen {
+  background: #fff2d8;
+  color: #b77916;
+}
+
+.difficile {
+  background: #ffe5e8;
+  color: #d13b50;
+}
+
+.quiz-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card-footer {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.play {
+  color: var(--primary);
+  font-weight: 700;
+}

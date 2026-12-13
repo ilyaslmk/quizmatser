@@ -2,7 +2,11 @@
 <section class="catalogue container">
 
   <header class="catalogue-header">
+<<<<<<< HEAD
     <h1>Catalogue des Quiz</h1>
+=======
+    <h1>{{ "Catalogue des Quiz" | t }}</h1>
+>>>>>>> feature/mohamed
     <p>Choisissez un quiz et testez vos connaissances !</p>
   </header>
 
@@ -23,14 +27,31 @@
     <section class="filters">
 
       <div class="filter-group">
+<<<<<<< HEAD
         <label for="categorie">Catégorie</label>
+=======
+        <label for="type">Type</label>
+        <select id="type" [value]="typeSelectionne()" (change)="typeSelectionne.set($any($event.target).value)">
+          <option value="">TD + Exam</option>
+          <option value="td">TD</option>
+          <option value="exam">Exam</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="categorie">{{ "Catégorie" | t }}</label>
+>>>>>>> feature/mohamed
 
         <select
           id="categorie"
           [value]="categorieSelectionnee()"
           (change)="changerCategorie($event)"
         >
+<<<<<<< HEAD
           <option value="">Toutes les catégories</option>
+=======
+          <option value="">{{ "Toutes les catégories" | t }}</option>
+>>>>>>> feature/mohamed
 
           @for (categorie of categories(); track categorie) {
             <option [value]="categorie">
@@ -41,17 +62,28 @@
       </div>
 
       <div class="filter-group">
+<<<<<<< HEAD
         <label for="difficulte">Difficulté</label>
+=======
+        <label for="difficulte">{{ "Difficulté" | t }}</label>
+>>>>>>> feature/mohamed
 
         <select
           id="difficulte"
           [value]="difficulteSelectionnee()"
           (change)="changerDifficulte($event)"
         >
+<<<<<<< HEAD
           <option value="">Toutes les difficultés</option>
           <option value="facile">Facile</option>
           <option value="moyen">Moyen</option>
           <option value="difficile">Difficile</option>
+=======
+          <option value="">{{ "Toutes les difficultés" | t }}</option>
+          <option value="facile">{{ "Facile" | t }}</option>
+          <option value="moyen">{{ "Moyen" | t }}</option>
+          <option value="difficile">{{ "Difficile" | t }}</option>
+>>>>>>> feature/mohamed
         </select>
       </div>
 
@@ -60,7 +92,11 @@
         class="reset-filters"
         (click)="reinitialiserFiltres()"
       >
+<<<<<<< HEAD
         Réinitialiser
+=======
+        {{ "Réinitialiser" | t }}
+>>>>>>> feature/mohamed
       </button>
 
     </section>

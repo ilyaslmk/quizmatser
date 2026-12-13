@@ -1,0 +1,31 @@
+<p>navbar works!</p>
+
+<nav class="navbar">
+  <a routerLink="/" class="logo">
+    <span class="logo-icon">Q</span>
+    <span>QuizMaster</span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Accueil
+    </a>
+
+    <a routerLink="/catalogue" routerLinkActive="active">
+      Catalogue
+    </a>
+
+    <a routerLink="/creer" routerLinkActive="active">
+      Créer un quiz
+    </a>
+
+    <a routerLink="/historique" routerLinkActive="active">
+      Historique
+    </a>
+  </div>
+
+  <a routerLink="/creer" class="create-btn">
+    + Nouveau quiz
+  </a>
+</nav>

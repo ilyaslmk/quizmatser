@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 <div class="create-container">
 
@@ -118,3 +119,48 @@
   </button>
 
 </div>
+=======
+<form class="create-container" [formGroup]="form" (ngSubmit)="enregistrerQuiz()">
+  <header class="page-header">
+    <h1>{{ "Créer un nouveau quiz" | t }}</h1>
+  </header>
+  <div class="form-card">
+    <div class="form-group"><label>{{ "Titre du quiz" | t }}</label><input formControlName="titre"></div>
+    <div class="form-group"><label>{{ "Catégorie" | t }}</label><input formControlName="categorie"></div>
+    <div class="form-group"><label>Type</label><select formControlName="type"><option value="td">TD</option><option value="exam">Exam</option></select></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>{{ "Difficulté" | t }}</label>
+        <select formControlName="difficulte">
+          @for (d of ['facile', 'moyen', 'difficile']; track d) { <option [value]="d">{{ d | t }}</option> }
+        </select>
+      </div>
+      <div class="form-group"><label>{{ "Temps par question (secondes)" | t }}</label><input type="number" min="5" formControlName="tempsParQuestion"></div>
+    </div>
+  </div>
+  <div formArrayName="questions">
+    @for (q of form.controls.questions.controls; track q; let i = $index) {
+      <div class="form-card" [formGroupName]="i">
+        <h2>Question {{ i + 1 }}</h2>
+        <div class="form-group"><label>{{ "Énoncé de la question" | t }}</label><textarea formControlName="enonce"></textarea></div>
+        <div class="form-group" formArrayName="reponses">
+          <label>{{ "Les quatre réponses" | t }}</label>
+          @for (r of q.controls.reponses.controls; track r; let j = $index) {
+            <div class="answer-input">
+              <span>{{ ['A', 'B', 'C', 'D'][j] }}</span>
+              <input [formControlName]="j">
+              <input type="radio" formControlName="indexBonneReponse" [value]="j">
+              <small>{{ "Correcte" | t }}</small>
+            </div>
+          }
+        </div>
+        <div class="form-group"><label>{{ "Explication" | t }}</label><textarea formControlName="explication"></textarea></div>
+        <button type="button" class="delete-button" (click)="supprimerQuestion(i)">{{ "Supprimer" | t }}</button>
+      </div>
+    }
+  </div>
+  <button type="button" class="add-button" (click)="ajouterQuestion()">{{ "+ Ajouter une question" | t }}</button>
+  @if (form.invalid) { <p>{{ "Remplissez tous les champs (5 questions minimum, 5 secondes minimum)." | t }}</p> }
+  <button type="submit" class="save-button" [disabled]="form.invalid">{{ "Enregistrer le quiz" | t }}</button>
+</form>
+>>>>>>> feature/mohamed

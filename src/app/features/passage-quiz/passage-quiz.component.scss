@@ -86,7 +86,11 @@
   background: var(--surface);
   color: var(--text);
   font-size: 16px;
+<<<<<<< HEAD
   text-align: left;
+=======
+  text-align: start;
+>>>>>>> feature/mohamed
   cursor: pointer;
   transition: 0.2s;
 
@@ -266,3 +270,13 @@
     background: var(--primary);
   }
 }
+<<<<<<< HEAD
+=======
+
+.live-score { color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+.answer-button.correct, .dark-theme .answer-button.correct { border-color: #16a34a; }
+.answer-button.wrong, .dark-theme .answer-button.wrong { border-color: var(--danger); }
+.correction { margin-top: 20px; line-height: 1.6; }
+
+.answer-button.correct:disabled, .answer-button.wrong:disabled { opacity: 1; }
+>>>>>>> feature/mohamed

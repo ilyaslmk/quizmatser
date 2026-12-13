@@ -1,10 +1,19 @@
 
+<<<<<<< HEAD
 <a class="quiz-card" [routerLink]="['/quiz', quiz().id]">
 
   <div class="card-top">
     <span class="category">{{ quiz().categorie }}</span>
     <span class="difficulty" [class]="quiz().difficulte">
       {{ quiz().difficulte }}
+=======
+<a class="quiz-card" [routerLink]="['/etudiant/passage-quiz', quiz().id]">
+
+  <div class="card-top">
+    <span class="category">{{ quiz().type === 'exam' ? 'Exam' : 'TD' }} · {{ quiz().categorie }}</span>
+    <span class="difficulty" [class]="quiz().difficulte">
+      {{ quiz().difficulte | t }}
+>>>>>>> feature/mohamed
     </span>
   </div>
 
@@ -12,7 +21,11 @@
 
   <div class="card-footer">
     <span>📝 {{ quiz().questions.length }} Questions</span>
+<<<<<<< HEAD
     <span class="play">Jouer →</span>
+=======
+    <span class="play">{{ "Jouer →" | t }}</span>
+>>>>>>> feature/mohamed
   </div>
 
 </a>

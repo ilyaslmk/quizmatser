@@ -1,0 +1,18 @@
+
+<a class="quiz-card" [routerLink]="['/quiz', quiz().id]">
+
+  <div class="card-top">
+    <span class="category">{{ quiz().categorie }}</span>
+    <span class="difficulty" [class]="quiz().difficulte">
+      {{ quiz().difficulte }}
+    </span>
+  </div>
+
+  <h3>{{ quiz().titre }}</h3>
+
+  <div class="card-footer">
+    <span>📝 {{ quiz().questions.length }} Questions</span>
+    <span class="play">Jouer →</span>
+  </div>
+
+</a>

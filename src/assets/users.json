@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "nom": "Mohamed Abr",
+    "email": "mohamed@quiz.ma",
+    "password": "12345",
+    "role": "etudiant"
+  },
+  {
+    "id": 2,
+    "nom": "Ilyas Lmk",
+    "email": "ilyas@quiz.ma",
+    "password": "12345",
+    "role": "etudiant"
+  },
+  {
+    "id": 3,
+    "nom": "Yassin Rmd",
+    "email": "yassin@quiz.ma",
+    "password": "12345",
+    "role": "enseignant"
+  }
+]

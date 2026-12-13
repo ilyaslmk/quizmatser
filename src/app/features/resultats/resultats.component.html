@@ -5,7 +5,11 @@
 
     <div class="results-header">
       <div class="success-icon">🏆</div>
+<<<<<<< HEAD
       <h1>Résultats du Quiz</h1>
+=======
+      <h1>{{ "Résultats du Quiz" | t }}</h1>
+>>>>>>> feature/mohamed
       <p>Félicitations ! Voici votre performance.</p>
       <h2>{{ r.quizTitre }}</h2>
     </div>
@@ -19,7 +23,11 @@
 
       <div class="success-rate">
         <h2>{{ r.tauxReussite | number:'1.0-0' }}%</h2>
+<<<<<<< HEAD
         <p>Taux de réussite</p>
+=======
+        <p>{{ "Taux de réussite" | t }}</p>
+>>>>>>> feature/mohamed
       </div>
 
       <div class="progress-bar">
@@ -42,7 +50,11 @@
 
     <div class="details-card">
 
+<<<<<<< HEAD
       <h2>Récapitulatif des réponses</h2>
+=======
+      <h2>{{ "Récapitulatif des réponses" | t }}</h2>
+>>>>>>> feature/mohamed
 
       <div class="answers-summary">
         <div class="correct-count">
@@ -66,18 +78,32 @@
 
           <div class="answer-status">
             @if (detail.estCorrecte) {
+<<<<<<< HEAD
               <span>✓ Bonne réponse</span>
             } @else {
               <span>✕ Mauvaise réponse</span>
+=======
+              <span>{{ "✓ Bonne réponse" | t }}</span>
+            } @else {
+              <span>{{ "✕ Mauvaise réponse" | t }}</span>
+>>>>>>> feature/mohamed
             }
           </div>
 
           <p>
+<<<<<<< HEAD
             Votre réponse :
             {{ detail.indexChoisi === null
               ? 'Aucune réponse'
               : ['A', 'B', 'C', 'D'][detail.indexChoisi] }}
           </p>
+=======
+            <strong>{{ detail.enonce }}</strong><br>
+            Votre réponse : {{ detail.reponseChoisie ?? 'Aucune réponse' }}<br>
+            Bonne réponse : {{ detail.bonneReponse }}
+          </p>
+          @if (detail.explication) { <p>{{ detail.explication }}</p> }
+>>>>>>> feature/mohamed
 
         </div>
 
@@ -87,11 +113,19 @@
 
     <div class="actions">
       <button class="replay-button" (click)="rejouer()">
+<<<<<<< HEAD
         ↻ Rejouer
       </button>
 
       <button class="catalogue-button" (click)="retourCatalogue()">
         Retour au catalogue
+=======
+        {{ "↻ Rejouer" | t }}
+      </button>
+
+      <button class="catalogue-button" (click)="retourCatalogue()">
+        {{ "Retour au catalogue" | t }}
+>>>>>>> feature/mohamed
       </button>
     </div>
 
@@ -103,7 +137,11 @@
 
       <button class="catalogue-button"
               (click)="retourCatalogue()">
+<<<<<<< HEAD
         Retour au catalogue
+=======
+        {{ "Retour au catalogue" | t }}
+>>>>>>> feature/mohamed
       </button>
     </div>
 

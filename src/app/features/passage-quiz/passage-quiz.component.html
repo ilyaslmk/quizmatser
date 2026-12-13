@@ -8,6 +8,17 @@
       <p>Testez vos connaissances et obtenez le meilleur score !</p>
     </header>
 
+<<<<<<< HEAD
+=======
+    @if (dejaPasse()) {
+      <div class="quiz-card"><p>Examen déjà soumis.</p></div>
+    } @else if (!pseudo()) {
+      <div class="quiz-card">
+        <app-pseudo-form (valider)="commencer($event)" />
+        <app-classement [quizId]="q.id" />
+      </div>
+    } @else {
+>>>>>>> feature/mohamed
     @if (q.questions[indexQuestion()]; as question) {
 
       <div class="quiz-card">
@@ -15,7 +26,11 @@
         <!-- Chronomètre -->
         <div class="timer"
              [class.timer-danger]="timerService.tempsRestant() <= 10">
+<<<<<<< HEAD
           <span>⏱️ Temps restant</span>
+=======
+          <span>{{ "⏱️ Temps restant" | t }}</span>
+>>>>>>> feature/mohamed
           <strong>{{ timerService.tempsRestant() | number:'1.0-0' }} secondes</strong>
         </div>
 
@@ -23,6 +38,10 @@
           <p class="time-finished">Temps écoulé ! Vous pouvez passer à la question suivante.</p>
         }
 
+<<<<<<< HEAD
+=======
+        @if (!estExam()) { <p>Score : <bdi>{{ score() }} / {{ q.questions.length }}</bdi></p> }
+>>>>>>> feature/mohamed
         <div class="progress-info">
           <span>Question {{ indexQuestion() + 1 }} sur {{ q.questions.length }}</span>
           <span>{{ ((indexQuestion() + 1) / q.questions.length * 100) | number:'1.0-0' }}%</span>
@@ -41,17 +60,39 @@
             <button
               class="answer-button"
               [class.selected]="reponses()[indexQuestion()] === i"
+<<<<<<< HEAD
               (click)="choisirReponse(i)"
               [disabled]="timerService.tempsRestant() === 0">
+=======
+              [class.correct]="corrige() && i === question.indexBonneReponse"
+              [class.wrong]="reponses()[indexQuestion()] === i && i !== question.indexBonneReponse"
+              (click)="choisirReponse(i)"
+              [disabled]="estExam() && timerService.tempsRestant() === 0">
+>>>>>>> feature/mohamed
               <span>{{ ['A', 'B', 'C', 'D'][i] }}</span>
               {{ reponse.texte }}
             </button>
           }
         </div>
 
+<<<<<<< HEAD
         <button
           class="next-button"
           [disabled]="reponses()[indexQuestion()] === undefined && timerService.tempsRestant() > 0"
+=======
+        @if (corrige()) {
+          <p><strong>{{ (reponses()[indexQuestion()] === question.indexBonneReponse ? "✓ Bonne réponse" : "✕ Mauvaise réponse") | t }}</strong> : {{ question.reponses[question.indexBonneReponse].texte }}</p>
+          @if (question.explication) { <p>{{ question.explication }}</p> }
+        }
+        @if (confirmation()) { <p class="time-finished">Cliquez à nouveau pour soumettre définitivement.</p> }
+        @if (!estExam() && indexQuestion() > 0) {
+          <button class="next-button" (click)="precedente()">Question précédente</button>
+        }
+
+        <button
+          class="next-button"
+          [disabled]="estExam() && reponses()[indexQuestion()] === undefined && timerService.tempsRestant() > 0"
+>>>>>>> feature/mohamed
           (click)="questionSuivante()">
           {{ indexQuestion() === q.questions.length - 1 ? 'Terminer le quiz' : 'Question suivante' }}
         </button>
@@ -59,6 +100,10 @@
       </div>
     }
 
+<<<<<<< HEAD
+=======
+  }
+>>>>>>> feature/mohamed
   } @else {
     <div class="loading">
       <h2>Chargement du quiz...</h2>
