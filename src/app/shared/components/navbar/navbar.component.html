@@ -16,15 +16,22 @@
       {{ 'nav.catalogue' | t }}
     </a>
 
+    <a routerLink="/td" routerLinkActive="active">
+      <span class="material-symbols-outlined" aria-hidden="true">school</span>
+      {{ 'nav.td' | t }}
+    </a>
+
     <a routerLink="/examen" routerLinkActive="active">
       <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
       {{ 'nav.examen' | t }}
     </a>
 
-    <a routerLink="/creer" routerLinkActive="active">
-      <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
-      {{ 'nav.creer' | t }}
-    </a>
+    @if (auth.estProfesseur()) {
+      <a routerLink="/creer" routerLinkActive="active">
+        <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+        {{ 'nav.gestion' | t }}
+      </a>
+    }
 
     <a routerLink="/historique" routerLinkActive="active">
       <span class="material-symbols-outlined" aria-hidden="true">history</span>
@@ -33,10 +40,13 @@
   </div>
 
   <div class="nav-actions">
+    <app-theme-toggle />
     <app-langue-selector />
 
-    <a routerLink="/creer" class="create-btn">
-      <span class="material-symbols-outlined" aria-hidden="true">add</span> {{ 'nav.nouveau' | t }}
-    </a>
+    <span class="user">{{ auth.utilisateur()?.nom }}</span>
+    <button type="button" class="logout" (click)="auth.deconnecter()"
+            [attr.aria-label]="'nav.deconnexion' | t" [title]="'nav.deconnexion' | t">
+      <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+    </button>
   </div>
 </nav>

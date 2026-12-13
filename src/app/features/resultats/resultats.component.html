@@ -8,6 +8,10 @@
       <h1>{{ 'res.titre' | t }}</h1>
       <p>{{ 'res.felicitations' | t }}</p>
       <h2>{{ r.quizTitre }}</h2>
+      <p>{{ r.pseudo }} <code dir="ltr">{{ r.quizId }}</code></p>
+      @if (r.sorties) {
+        <p class="sorties">{{ 'quiz.sortie' | t:{ n: r.sorties } }}</p>
+      }
     </div>
 
     <div class="score-card">
@@ -52,7 +56,7 @@
 
         <div class="incorrect-count">
           <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
-            <span [appCompteur]="nombreIncorrectes(r)"></span>
+            <span [appCompteur]="r.total - nombreCorrectes(r)"></span>
         </div>
       </div>
 
@@ -74,11 +78,19 @@
             }
           </div>
 
-          <p>
-            {{ detail.indexChoisi === null
+          <!-- Anciens résultats : la question n'avait pas été copiée -->
+          @if (detail.reponses) {
+            <h3 dir="auto">{{ detail.enonce }}</h3>
+            <p>{{ detail.indexChoisi === null
               ? ('res.aucune' | t)
-              : ('res.votre_reponse' | t:{ r: ['A', 'B', 'C', 'D'][detail.indexChoisi] }) }}
-          </p>
+              : ('res.votre_reponse' | t:{ r: detail.reponses[detail.indexChoisi] }) }}</p>
+            @if (!detail.estCorrecte) {
+              <p class="attendue">{{ 'quiz.bonne_est' | t:{ r: detail.reponses[detail.indexBonneReponse] } }}</p>
+            }
+            @if (detail.explication) {
+              <p class="justification" dir="auto">{{ detail.explication }}</p>
+            }
+          }
 
         </div>
 
@@ -87,9 +99,11 @@
     </div>
 
     <div class="actions">
-      <button class="replay-button" (click)="rejouer()">
-        {{ 'res.rejouer' | t }}
-      </button>
+      @if (rejouable()) {
+        <button class="replay-button" (click)="rejouer(r)">
+          {{ 'res.rejouer' | t }}
+        </button>
+      }
 
       <button class="catalogue-button" (click)="retourCatalogue()">
         {{ 'res.catalogue' | t }}

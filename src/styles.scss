@@ -3,9 +3,17 @@
   --primary: #0a6c7d; --primary-dark: #075260; --tonal: #d5f1ef; --ink: #07283b; --accent: #c6f36b; --aqua: #7de2d1;
   --background: #f1f8f9; --surface: #fff; --text: #07283b; --muted: #4d6674;
   --border: #d3e4e8; --success: #146c2e; --danger: #b3261e; --radius: 20px;
+  --on-primary: #fff; --tonal-text: #075260; --band: #075260; --nav-active: #07283b;
+  --success-bg: #c4eed0; --danger-bg: #f9dedc; --sky: #dff1fb; color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --primary: #53c6d6; --on-primary: #04202b; --tonal: #123e4a; --tonal-text: #bfeef0; --ink: #020f18;
+  --background: #071c28; --surface: #0e2a3a; --text: #e8f4f6; --muted: #9db8c4; --border: #1f465a;
+  --success: #7ddc96; --success-bg: #143d24; --danger: #ff9b93; --danger-bg: #4a1f1c;
+  --band: #0b3a46; --nav-active: #0a6c7d; --sky: #0b2838; color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Inter, Cairo, sans-serif; background: linear-gradient(#dff1fb, var(--background) 420px) no-repeat var(--background); color: var(--text); line-height: 1.5; }
+body { font-family: Inter, Cairo, sans-serif; background: linear-gradient(var(--sky), var(--background) 420px) no-repeat var(--background); color: var(--text); line-height: 1.5; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
@@ -14,7 +22,7 @@ h1, h2, h3 { font-family: 'Space Grotesk', Cairo, sans-serif; }
 h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; line-height: 1.2; }
 h2 { font-size: 1.25rem; font-weight: 500; }
 h3 { font-size: 1.05rem; font-weight: 500; }
-.material-symbols-outlined { font-size: 20px; vertical-align: middle; }
+.material-symbols-outlined { display: inline-block; flex: none; width: 1em; overflow: hidden; white-space: nowrap; font-size: 20px; vertical-align: middle; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .container, .accueil, .create-container, .historique-container, .quiz-container, .results-container {
   width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 96px;
@@ -27,7 +35,7 @@ h3 { font-size: 1.05rem; font-weight: 500; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 24px;
   border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--primary); font-weight: 500;
 }
-body :is(.btn-primary, .next-button, .save-button, .replay-button) { background: var(--primary); border-color: var(--primary); color: #fff; }
+body :is(.btn-primary, .next-button, .save-button, .replay-button) { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 body :is(.delete-all, .delete-button) { color: var(--danger); }
 input:not([type=radio]), select, textarea {
   width: 100%; min-width: 0; padding: 12px; background: var(--surface); border: 1px solid #80868b; border-radius: 6px;
@@ -42,3 +50,8 @@ router-outlet + * { display: block; animation: pageIn .45s ease both; }
 .progress-fill { animation: barGrow .9s ease both; }
 @keyframes barGrow { from { width: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* Drapeaux dessinés en SVG (les emojis drapeaux ne s'affichent pas sous Windows) */
+.flag { display: inline-block; flex: none; width: 22px; height: 15px; border-radius: 3px; background: center / cover no-repeat; }
+.flag-ar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath fill='%23c1272d' d='M0 0h30v20H0z'/%3E%3Cpath fill='none' stroke='%23006233' stroke-width='1' d='M15 4.5l3.2 10-8.5-6.2h10.6l-8.5 6.2z'/%3E%3C/svg%3E"); }
+.flag-fr { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0h3v2H0z'/%3E%3Cpath fill='%23002395' d='M0 0h1v2H0z'/%3E%3Cpath fill='%23ed2939' d='M2 0h1v2H2z'/%3E%3C/svg%3E"); }
+.flag-en { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23012169' d='M0 0h60v40H0z'/%3E%3Cpath stroke='%23fff' stroke-width='8' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23c8102e' stroke-width='3' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23fff' stroke-width='13' d='M30 0v40M0 20h60'/%3E%3Cpath stroke='%23c8102e' stroke-width='8' d='M30 0v40M0 20h60'/%3E%3C/svg%3E"); }

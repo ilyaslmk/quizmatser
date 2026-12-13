@@ -1,12 +1,19 @@
-<div class="langues" role="group" aria-label="Language">
-  @for (code of i18n.langues; track code) {
-    <button
-      type="button"
-      class="langue-btn"
-      [class.active]="i18n.langue() === code"
-      [attr.lang]="code"
-      (click)="choisir(code)">
-      {{ noms[code] }}
-    </button>
-  }
-</div>
+<button type="button" class="trigger" [attr.aria-expanded]="ouvert()" [attr.aria-label]="noms[i18n.langue()]"
+        (click)="ouvert.set(!ouvert())">
+  <span class="flag" [class]="'flag flag-' + i18n.langue()" aria-hidden="true"></span>
+  <span class="code">{{ i18n.langue().toUpperCase() }}</span>
+  <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+</button>
+
+@if (ouvert()) {
+  <ul class="menu">
+    @for (code of i18n.langues; track code) {
+      <li>
+        <button type="button" [attr.lang]="code" [class.active]="i18n.langue() === code" (click)="choisir(code)">
+          <span [class]="'flag flag-' + code" aria-hidden="true"></span>
+          {{ noms[code] }}
+        </button>
+      </li>
+    }
+  </ul>
+}

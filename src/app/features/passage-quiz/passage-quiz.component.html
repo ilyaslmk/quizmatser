@@ -1,55 +1,37 @@
-
 <div class="quiz-container">
 
   @if (quiz(); as q) {
 
     <header class="quiz-header">
       <h1>{{ q.titre }}</h1>
-      <p>{{ 'quiz.sous_titre' | t }}</p>
+      <p><code dir="ltr">{{ q.id }}</code></p>
     </header>
 
     @if (!commence()) {
 
       <div class="quiz-card start-card">
         <h2>{{ 'quiz.pret' | t }}</h2>
-        <p>{{ 'quiz.pseudo_info' | t }}</p>
         <p class="mode-info">
-          <span class="material-symbols-outlined" aria-hidden="true">{{ estExamen() ? 'assignment' : 'school' }}</span>
-          {{ (estExamen() ? 'quiz.mode_examen' : 'quiz.mode_td') | t }}
+          <span class="material-symbols-outlined" aria-hidden="true">{{ estExamen ? 'assignment' : 'school' }}</span>
+          {{ (estExamen ? 'quiz.mode_examen' : 'quiz.mode_td') | t }}
         </p>
-
-        <input
-          class="pseudo-input"
-          type="text"
-          maxlength="20"
-          [placeholder]="'quiz.pseudo_ph' | t"
-          [ngModel]="pseudo()"
-          (ngModelChange)="pseudo.set($event)"
-          (keyup.enter)="demarrerQuiz()">
-
-        <button
-          class="next-button"
-          [disabled]="!pseudo().trim()"
-          (click)="demarrerQuiz()">
-          {{ 'quiz.commencer' | t }}
-        </button>
+        <button class="next-button" (click)="demarrer()">{{ 'quiz.commencer' | t }}</button>
+        <a class="btn-secondary" [routerLink]="estExamen ? '/examen' : '/td'">{{ 'quiz.retour' | t }}</a>
       </div>
 
     } @else {
-
-    @if (q.questions[indexQuestion()]; as question) {
+      @if (question(); as courante) {
 
       <div class="quiz-card">
 
-        <!-- Chronomètre -->
-        <div class="timer"
-             [class.timer-danger]="timerService.tempsRestant() <= 10">
-          <span><span class="material-symbols-outlined" aria-hidden="true">timer</span> {{ 'quiz.temps_restant' | t }}</span>
-          <strong>{{ 'quiz.secondes' | t:{ n: (timerService.tempsRestant() | number:'1.0-0') } }}</strong>
-        </div>
-
-        @if (timerService.tempsRestant() === 0 && !estExamen()) {
-          <p class="time-finished">{{ 'quiz.temps_ecoule' | t }}</p>
+        @if (estExamen) {
+          <div class="timer" [class.timer-danger]="timerService.tempsRestant() <= 10">
+            <span><span class="material-symbols-outlined" aria-hidden="true">timer</span> {{ 'quiz.temps_restant' | t }}</span>
+            <strong>{{ 'quiz.secondes' | t:{ n: timerService.tempsRestant() } }}</strong>
+          </div>
+          @if (sorties() > 0) {
+            <p class="alerte" role="alert">{{ 'quiz.sortie' | t:{ n: sorties() } }}</p>
+          }
         }
 
         <div class="progress-info">
@@ -58,45 +40,67 @@
         </div>
 
         <div class="progress-bar">
-          <div class="progress-fill"
-               [style.width.%]="(indexQuestion() + 1) / q.questions.length * 100">
-          </div>
+          <div class="progress-fill" [style.width.%]="(indexQuestion() + 1) / q.questions.length * 100"></div>
         </div>
 
         <!-- Re-créé à chaque question => l'animation de transition se rejoue -->
         @for (num of [indexQuestion()]; track num) {
-        <div class="question-anim">
-        <h2>{{ question.enonce }}</h2>
+          <div class="question-anim">
+            <h2>{{ courante.enonce }}</h2>
 
-        <div class="answers">
-          @for (reponse of question.reponses; track reponse.id; let i = $index) {
-            <button
-              class="answer-button"
-              [class.correct]="verrouille() && i === question.indexBonneReponse"
-              [class.wrong]="valide() && reponses()[indexQuestion()] === i && i !== question.indexBonneReponse"
-              [class.selected]="estExamen() && reponses()[indexQuestion()] === i"
-              (click)="choisirReponse(i)"
-              [disabled]="verrouille()">
-              <span>{{ ['A', 'B', 'C', 'D'][i] }}</span>
-              {{ reponse.texte }}
-            </button>
-          }
-        </div>
-        </div>
+            <div class="answers">
+              @for (reponse of courante.reponses; track reponse.id; let i = $index) {
+                <button
+                  class="answer-button"
+                  [class.correct]="corrige() && i === courante.indexBonneReponse"
+                  [class.wrong]="corrige() && choix() === i && i !== courante.indexBonneReponse"
+                  [class.selected]="estExamen && choix() === i"
+                  [disabled]="corrige()"
+                  (click)="choisirReponse(i)">
+                  <span>{{ ['A', 'B', 'C', 'D'][i] }}</span>
+                  {{ reponse.texte }}
+                </button>
+              }
+            </div>
+
+            @if (corrige()) {
+              <div class="explication">
+                <strong>{{ (choix() === courante.indexBonneReponse ? 'res.bonne' : 'res.mauvaise') | t }}</strong>
+                @if (courante.explication) {
+                  <p dir="auto">{{ courante.explication }}</p>
+                } @else {
+                  <p dir="auto">{{ 'quiz.bonne_est' | t:{ r: bonneReponse() } }}</p>
+                }
+              </div>
+            }
+          </div>
         }
 
-        <button
-          class="next-button"
-          [disabled]="!peutContinuer()"
-          (click)="questionSuivante()">
-          {{ (indexQuestion() === q.questions.length - 1 ? 'quiz.terminer' : 'quiz.suivante') | t }}
-        </button>
+        <div class="nav-question">
+          @if (!estExamen) {
+            <button class="btn-secondary" [disabled]="indexQuestion() === 0" (click)="precedente()">
+              {{ 'quiz.precedente' | t }}
+            </button>
+          }
+          <button class="next-button" (click)="suivante()">
+            {{ (derniere() ? 'quiz.terminer' : 'quiz.suivante') | t }}
+          </button>
+        </div>
 
       </div>
-    }
+
+      @if (!estExamen) {
+        <a class="quitter" routerLink="/td">{{ 'quiz.quitter' | t }}</a>
+      }
+      }
 
     }
 
+  } @else if (introuvable()) {
+    <div class="loading">
+      <h2>{{ 'quiz.introuvable' | t }}</h2>
+      <a class="btn-secondary" routerLink="/catalogue">{{ 'res.catalogue' | t }}</a>
+    </div>
   } @else {
     <div class="loading">
       <h2>{{ 'quiz.chargement' | t }}</h2>

@@ -5,7 +5,9 @@
       <p>{{ 'accueil.texte' | t }}</p>
       <div class="hero-actions">
         <a routerLink="/catalogue" class="btn-primary">{{ 'accueil.btn_decouvrir' | t }}</a>
-        <a routerLink="/creer" class="btn-secondary">{{ 'accueil.btn_creer' | t }}</a>
+        @if (auth.estProfesseur()) {
+          <a routerLink="/creer" class="btn-secondary">{{ 'accueil.btn_creer' | t }}</a>
+        }
         <a routerLink="/examen" class="btn-secondary">{{ 'accueil.btn_examen' | t }}</a>
       </div>
     </div>
@@ -33,8 +35,8 @@
     @for (n of [1, 2, 3]; track n) {
       <li>
         <span class="step">{{ n }}</span>
-        <h3>{{ 'accueil.f' + n + '_titre' | t }}</h3>
-        <p>{{ 'accueil.f' + n + '_texte' | t }}</p>
+        <h3>{{ cle(n) + '_titre' | t }}</h3>
+        <p>{{ cle(n) + '_texte' | t }}</p>
       </li>
     }
   </ol>

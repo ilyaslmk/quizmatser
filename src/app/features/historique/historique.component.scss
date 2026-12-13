@@ -5,3 +5,4 @@
   .progress-bar { grid-column: 1 / -1; } }
 .score-info { text-align: end; strong { display: block; font-size: 1.25rem; } }
 .empty-history { text-align: center; padding: 48px 0; p { margin-bottom: 16px; color: var(--muted); } }
+a.history-card:hover { border-color: var(--primary); }

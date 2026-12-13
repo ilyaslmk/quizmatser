@@ -57,3 +57,16 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Comptes de démonstration
+
+| Rôle | Email | Secret |
+|---|---|---|
+| Professeur (Prof. Yassin) | yassin@uae.ac.ma | mot de passe `prof2026` |
+| Étudiant (Mohamed) | mohamed@etu.uae.ac.ma | Apogée `24000001` |
+| Étudiant (Ilyas) | ilyas@etu.uae.ac.ma | Apogée `24000002` |
+
+- Domaines d'email acceptés : constante `DOMAINES_PRO` dans `src/app/core/services/auth.service.ts`.
+- Tout est stocké dans le `localStorage` : l'authentification, la tentative unique et l'anti-triche
+  sont contournables avec les outils du navigateur. Une vraie mise en production demande un serveur.
+- Pour remettre à zéro : effacer les données du site dans le navigateur.

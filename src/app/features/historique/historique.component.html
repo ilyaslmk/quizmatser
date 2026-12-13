@@ -7,7 +7,7 @@
       <p>{{ 'hist.sous_titre' | t }}</p>
     </div>
 
-    @if (historique().length > 0) {
+    @if (supprimable()) {
       <button class="delete-all" (click)="supprimerHistorique()">
         {{ 'hist.supprimer' | t }}
       </button>
@@ -32,7 +32,7 @@
 
       @for (resultat of historique(); track resultat.id) {
 
-        <div class="history-card">
+        <a class="history-card" [routerLink]="['/resultats', resultat.id]">
 
           <div class="history-info">
             <h2>{{ resultat.quizTitre }}</h2>
@@ -52,7 +52,7 @@
             </div>
           </div>
 
-        </div>
+        </a>
 
       }
 

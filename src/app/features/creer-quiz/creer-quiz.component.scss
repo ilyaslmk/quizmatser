@@ -6,3 +6,5 @@
 .question-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
 .empty-message { color: var(--muted); }
 .save-button { margin-top: 24px; width: 100%; }
+.item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.annuler { margin-top: 12px; width: 100%; }

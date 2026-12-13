@@ -1,11 +1,10 @@
 import { TPipe } from '../../shared/pipes/t.pipe';
 
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { I18nService } from '../../core/services/i18n.service';
 import { QuizService } from '../../core/services/quiz.service';
-import { Quiz, Question, Difficulte } from '../../shared/models/quiz.model';
+import { Quiz, Question, Difficulte, ModeQuiz } from '../../shared/models/quiz.model';
 
 @Component({
   selector: 'app-creer-quiz',
@@ -14,22 +13,53 @@ import { Quiz, Question, Difficulte } from '../../shared/models/quiz.model';
   templateUrl: './creer-quiz.component.html',
   styleUrl: './creer-quiz.component.scss'
 })
-export class CreerQuizComponent {
+export class CreerQuizComponent implements OnInit {
 
-  private quizService = inject(QuizService);
-  private router = inject(Router);
+  protected quizService = inject(QuizService);
   private i18n = inject(I18nService);
 
+  type: ModeQuiz = 'td';
   titre = '';
   categorie = '';
   difficulte: Difficulte = 'facile';
-  tempsParQuestion = 30;
+
+  readonly idModifie = signal<string | null>(null);
+  readonly mesQuiz = computed(() => this.quizService.crees());
 
   questions = signal<Question[]>([]);
 
   enonce = '';
+  explication = '';
   reponses = ['', '', '', ''];
   indexBonneReponse = 0;
+
+  ngOnInit(): void {
+    this.quizService.charger();
+  }
+
+  modifier(quiz: Quiz): void {
+    this.idModifie.set(quiz.id);
+    this.type = quiz.type ?? 'td';
+    this.titre = quiz.titre;
+    this.categorie = quiz.categorie;
+    this.difficulte = quiz.difficulte;
+    this.questions.set([...quiz.questions]);
+    window.scrollTo({ top: 0 });
+  }
+
+  supprimer(quiz: Quiz): void {
+    if (!confirm(this.i18n.t('creer.confirmer', { titre: quiz.titre }))) return;
+    this.quizService.supprimer(quiz.id);
+    if (this.idModifie() === quiz.id) this.vider();
+  }
+
+  vider(): void {
+    this.idModifie.set(null);
+    this.titre = this.categorie = this.enonce = this.explication = '';
+    this.type = 'td';
+    this.difficulte = 'facile';
+    this.questions.set([]);
+  }
 
   ajouterQuestion(): void {
     if (!this.enonce.trim() || this.reponses.some(r => !r.trim())) {
@@ -44,12 +74,14 @@ export class CreerQuizComponent {
         id: index + 1,
         texte
       })),
-      indexBonneReponse: this.indexBonneReponse
+      indexBonneReponse: this.indexBonneReponse,
+      explication: this.explication.trim() || undefined
     };
 
     this.questions.update(q => [...q, question]);
 
     this.enonce = '';
+    this.explication = '';
     this.reponses = ['', '', '', ''];
     this.indexBonneReponse = 0;
   }
@@ -65,17 +97,19 @@ export class CreerQuizComponent {
     }
 
     const quiz: Quiz = {
-      id: this.quizService.genererId(),
+      // Le type (et donc l'identifiant TD-/EX-) ne change plus après la création
+      id: this.idModifie() ?? this.quizService.genererId(this.type),
+      type: this.type,
       titre: this.titre,
       categorie: this.categorie,
       difficulte: this.difficulte,
-      tempsParQuestion: this.tempsParQuestion,
+      tempsParQuestion: 30,
       questions: this.questions(),
       creeParUtilisateur: true
     };
 
-    this.quizService.ajouter(quiz);
-    alert(this.i18n.t('creer.ok'));
-    this.router.navigate(['/catalogue']);
+    this.quizService.sauver(quiz);
+    alert(this.i18n.t('creer.ok', { id: quiz.id }));
+    this.vider();
   }
 }

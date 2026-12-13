@@ -1,0 +1,13 @@
+.auth-tools { display: flex; justify-content: flex-end; gap: 8px; padding: 12px; }
+.auth { width: min(440px, calc(100% - 32px)); margin: 0 auto; padding: 16px 0 48px; text-align: center; }
+.brand { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 1.2rem; font-weight: 500; }
+.logo-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px 12px 12px 2px; background: var(--ink); color: var(--accent); }
+h1 { font-size: 2rem; }
+.intro { color: var(--muted); }
+form { display: grid; gap: 16px; text-align: start; }
+label { display: grid; gap: 6px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: var(--tonal); border-radius: 999px;
+  button { border: 0; border-radius: 999px; padding: 8px; background: transparent; color: var(--tonal-text); font-weight: 500; }
+  button.active { background: var(--surface); } }
+.erreur { color: var(--danger); }
+.switch { display: inline-block; margin-top: 20px; color: var(--primary); font-weight: 500; }

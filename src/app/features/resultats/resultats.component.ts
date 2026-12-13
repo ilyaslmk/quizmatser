@@ -1,10 +1,11 @@
-import { TPipe } from '../../shared/pipes/t.pipe';
-
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { inject } from '@angular/core';
+import { AuthService } from '../../core/services/auth.service';
+import { ResultatsService } from '../../core/services/resultats.service';
 import { Resultat } from '../../shared/models/quiz.model';
 import { CompteurDirective } from '../../shared/directives/compteur.directive';
+import { TPipe } from '../../shared/pipes/t.pipe';
+
 @Component({
   selector: 'app-resultats',
   standalone: true,
@@ -12,46 +13,31 @@ import { CompteurDirective } from '../../shared/directives/compteur.directive';
   templateUrl: './resultats.component.html',
   styleUrl: './resultats.component.scss'
 })
-export class ResultatsComponent implements OnInit {
+export class ResultatsComponent {
 
-  private router = inject(Router);
+  private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
+  private readonly resultats = inject(ResultatsService);
 
-  resultat = signal<Resultat | null>(null);
+  readonly id = input.required<string>(); // paramètre de route
 
-  ngOnInit(): void {
-    const donnees = localStorage.getItem(
-      'quizmaster.resultat-courant'
-    );
+  // Un étudiant ne voit que ses propres résultats
+  readonly resultat = computed(() => {
+    const r = this.resultats.parId(this.id());
+    return r && (this.auth.estProfesseur() || r.userId === this.auth.utilisateur()?.id) ? r : null;
+  });
 
-    if (donnees) {
-      try {
-        this.resultat.set(JSON.parse(donnees) as Resultat);
-      } catch {
-        this.resultat.set(null);
-      }
-    }
-  }
+  readonly rejouable = computed(() => this.resultat()?.mode !== 'examen' || this.auth.estProfesseur());
 
-  rejouer(): void {
-    const resultat = this.resultat();
-
-    if (resultat) {
-      if (resultat.mode === 'examen') {
-        this.router.navigate(['/examen']);
-      } else {
-        this.router.navigate(['/quiz', resultat.quizId]);
-      }
-    }
+  rejouer(r: Resultat): void {
+    this.router.navigate([r.mode === 'examen' ? '/examen' : '/quiz', r.quizId]);
   }
 
   retourCatalogue(): void {
     this.router.navigate(['/catalogue']);
   }
-  nombreCorrectes(r: Resultat): number {
-  return r.details.filter(d => d.estCorrecte).length;
-}
 
-nombreIncorrectes(r: Resultat): number {
-  return r.total - this.nombreCorrectes(r);
-}
+  nombreCorrectes(r: Resultat): number {
+    return r.details.filter(d => d.estCorrecte).length;
+  }
 }

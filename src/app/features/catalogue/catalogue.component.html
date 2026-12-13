@@ -1,43 +1,38 @@
-
 <section class="catalogue container">
 
   <header class="catalogue-header">
-    <h1>{{ 'cat.titre' | t }}</h1>
-    <p>{{ 'cat.sous_titre' | t }}</p>
+    <h1>{{ (filtre === 'td' ? 'cat.section_td' : filtre === 'examen' ? 'nav.examen' : 'cat.titre') | t }}</h1>
+    <p>{{ (filtre === 'examen' ? 'cat.info_examen' : 'cat.sous_titre') | t }}</p>
   </header>
 
   @if (quizService.chargement()) {
-    <div class="message">
-      {{ 'cat.chargement' | t }}
-    </div>
-  }
+    <div class="message">{{ 'cat.chargement' | t }}</div>
+  } @else {
+    @if (quizService.erreur()) {
+      <div class="message error">{{ quizService.erreur()! | t }}</div>
+    }
 
-  @else if (quizService.erreur()) {
-    <div class="message error">
-      {{ quizService.erreur()! | t }}
-    </div>
-  }
-
-  @else if (quizService.quizzes().length === 0) {
-    <div class="message">
-      {{ 'cat.vide' | t }}
-    </div>
-  }
-
-  @else {
-    @if (quizService.examen(); as examen) {
-      <h2 class="section-title">{{ 'cat.section_examen' | t }}</h2>
+    @if (filtre !== 'td') {
+      @if (!filtre) { <h2 class="section-title">{{ 'nav.examen' | t }}</h2> }
       <div class="quiz-grid">
-        <app-carte-quiz [quiz]="examen" mode="examen" />
+        @for (quiz of quizService.examens(); track quiz.id; let i = $index) {
+          <app-carte-quiz [quiz]="quiz" mode="examen" [style.--i]="i" />
+        } @empty {
+          <div class="message">{{ 'cat.vide' | t }}</div>
+        }
       </div>
     }
 
-    <h2 class="section-title">{{ 'cat.section_td' | t }}</h2>
-    <div class="quiz-grid">
-      @for (quiz of quizService.quizzes(); track quiz.id; let i = $index) {
-        <app-carte-quiz [quiz]="quiz" [style.--i]="i" />
-      }
-    </div>
+    @if (filtre !== 'examen') {
+      @if (!filtre) { <h2 class="section-title">{{ 'cat.section_td' | t }}</h2> }
+      <div class="quiz-grid">
+        @for (quiz of quizService.tds(); track quiz.id; let i = $index) {
+          <app-carte-quiz [quiz]="quiz" [style.--i]="i" />
+        } @empty {
+          <div class="message">{{ 'cat.vide' | t }}</div>
+        }
+      </div>
+    }
   }
 
 </section>

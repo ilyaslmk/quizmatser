@@ -1,2 +1,4 @@
-<app-navbar />
+@if (auth.utilisateur() && !focus.actif()) {
+  <app-navbar />
+}
 <router-outlet />

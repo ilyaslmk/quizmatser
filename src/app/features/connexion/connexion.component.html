@@ -1,0 +1,54 @@
+<div class="auth-tools">
+  <app-theme-toggle />
+  <app-langue-selector />
+</div>
+
+<main class="auth">
+  <div class="brand">
+    <span class="logo-icon"><span class="material-symbols-outlined" aria-hidden="true">quiz</span></span>
+    <span>QuizMaster</span>
+  </div>
+
+  <h1>{{ (prof ? 'auth.titre_prof' : 'auth.titre_etu') | t }}</h1>
+  <p class="intro">{{ 'auth.annee' | t }}</p>
+
+  <form class="form-card" (ngSubmit)="valider()">
+    @if (!prof) {
+      <div class="tabs">
+        <button type="button" [class.active]="!inscription()" (click)="onglet(false)">{{ 'auth.connexion' | t }}</button>
+        <button type="button" [class.active]="inscription()" (click)="onglet(true)">{{ 'auth.inscription' | t }}</button>
+      </div>
+    }
+
+    @if (inscription()) {
+      <label>{{ 'auth.nom' | t }}
+        <input name="nom" [(ngModel)]="nom" autocomplete="name" required>
+      </label>
+    }
+
+    <label>{{ 'auth.email' | t }}
+      <input name="email" type="email" dir="ltr" [(ngModel)]="email" autocomplete="email"
+             [placeholder]="prof ? 'nom@uae.ac.ma' : 'prenom.nom@etu.uae.ac.ma'" required>
+    </label>
+
+    @if (prof) {
+      <label>{{ 'auth.mdp' | t }}
+        <input name="mdp" type="password" dir="ltr" [(ngModel)]="motDePasse" autocomplete="current-password" required>
+      </label>
+    } @else {
+      <label>{{ 'auth.apogee' | t }}
+        <input name="apogee" inputmode="numeric" dir="ltr" maxlength="10" [(ngModel)]="apogee" required>
+      </label>
+    }
+
+    @if (erreur(); as e) {
+      <p class="erreur" role="alert">{{ e | t }}</p>
+    }
+
+    <button type="submit" class="btn-primary">{{ (inscription() ? 'auth.creer_compte' : 'auth.connexion') | t }}</button>
+  </form>
+
+  <a class="switch" [routerLink]="prof ? '/connexion' : '/connexion/professeur'">
+    {{ (prof ? 'auth.vers_etu' : 'auth.vers_prof') | t }}
+  </a>
+</main>

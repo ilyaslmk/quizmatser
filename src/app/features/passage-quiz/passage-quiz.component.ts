@@ -1,221 +1,185 @@
+import { Component, HostListener, OnDestroy, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+
+import { AuthService } from '../../core/services/auth.service';
+import { FocusService } from '../../core/services/focus.service';
+import { QuizService } from '../../core/services/quiz.service';
+import { ResultatsService } from '../../core/services/resultats.service';
+import { TimerService } from '../../core/services/timer.service';
+import { ModeQuiz, Quiz, Tentative } from '../../shared/models/quiz.model';
 import { TPipe } from '../../shared/pipes/t.pipe';
 
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  inject,
-  signal,
-  computed,
-  effect,
-  untracked
-} from '@angular/core';
+const SECONDES_PAR_QUESTION = 30;
 
-import { DecimalPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-
-import { QuizService } from '../../core/services/quiz.service';
-import { TimerService } from '../../core/services/timer.service';
-import { Resultat, Quiz, ModeQuiz } from '../../shared/models/quiz.model';
 @Component({
   selector: 'app-passage-quiz',
   standalone: true,
-  imports: [DecimalPipe, FormsModule, TPipe],
+  imports: [DecimalPipe, RouterLink, TPipe],
   templateUrl: './passage-quiz.component.html',
   styleUrl: './passage-quiz.component.scss'
 })
 export class PassageQuizComponent implements OnInit, OnDestroy {
 
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private quizService = inject(QuizService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
+  private readonly focus = inject(FocusService);
+  private readonly quizService = inject(QuizService);
+  private readonly resultats = inject(ResultatsService);
+  protected readonly timerService = inject(TimerService);
 
-  timerService = inject(TimerService);
+  private readonly mode: ModeQuiz = this.route.snapshot.data['mode'];
+  private readonly quizId = this.route.snapshot.paramMap.get('id')!;
+  // Figé à l'ouverture : un changement de compte dans un autre onglet n'a pas d'effet ici
+  private readonly utilisateur = this.auth.utilisateur()!;
+  private readonly tentativeUnique = this.mode === 'examen' && this.utilisateur.role === 'etudiant';
 
-  // 'td' (correction après chaque réponse) ou 'examen' (pas de correction)
-  mode = signal<ModeQuiz>(this.route.snapshot.data['mode'] === 'examen' ? 'examen' : 'td');
-  estExamen = computed(() => this.mode() === 'examen');
+  readonly estExamen = this.mode === 'examen';
+  readonly quiz = signal<Quiz | undefined>(undefined);
+  readonly introuvable = computed(() => !this.quiz() && this.quizService.charge());
 
-  quiz = signal<Quiz | undefined>(undefined);
-  quizId = signal<string | null>(null);
+  readonly indexQuestion = signal(0);
+  readonly reponses = signal<(number | null)[]>([]);
+  readonly commence = signal(false);
+  readonly sorties = signal(0);
 
-  indexQuestion = signal(0);
-  reponses = signal<number[]>([]);
+  readonly question = computed(() => this.quiz()?.questions[this.indexQuestion()]);
+  readonly choix = computed(() => this.reponses()[this.indexQuestion()] ?? null);
+  // TD : la correction apparaît et la réponse se verrouille dès qu'on a choisi
+  readonly corrige = computed(() => !this.estExamen && this.choix() !== null);
+  readonly derniere = computed(() => this.indexQuestion() === (this.quiz()?.questions.length ?? 0) - 1);
 
-  pseudo = signal(localStorage.getItem('quizmaster.pseudo') ?? '');
-  commence = signal(false);
-  valide = signal(false);
+  readonly bonneReponse = computed(() => {
+    const q = this.question();
+    return q ? q.reponses[q.indexBonneReponse].texte : '';
+  });
 
-  // En examen, on ne verrouille jamais : pas de correction, on peut changer de réponse
-  verrouille = computed(
-    () => !this.estExamen() && (this.valide() || this.timerService.tempsRestant() === 0)
-  );
-
-  // Bouton « Suivant » : TD = après avoir répondu ; examen = toujours possible
-  peutContinuer = computed(() => this.estExamen() || this.verrouille());
+  private termine = false;
+  private dehors = false;
 
   constructor() {
-
-    // Charger le quiz
     effect(() => {
-      const id = this.quizId();
-      const quizzes = this.quizService.quizzes();
-      const examen = this.quizService.examen();
-
-      if (this.estExamen()) {
-        // L'examen est construit une seule fois (évite de relancer le chrono si la langue change)
-        if (examen && !untracked(() => this.quiz())) {
-          this.quiz.set(examen);
-        }
-        return;
-      }
-
-      if (!id) return;
-
-      const trouve = quizzes.find(q => q.id === id);
-
-      if (trouve) {
-        this.quiz.set(trouve);
-      }
-    });
-
-    // Démarrer le chronomètre pour chaque question
-    effect(() => {
-      const q = this.quiz();
-      const index = this.indexQuestion();
-
-      if (!this.commence() || !q || !q.questions[index]) return;
-
-      untracked(() => this.timerService.demarrer(
-        q.tempsParQuestion || 30
-      ));
-    });
-
-    // Examen : quand le temps est écoulé, on passe automatiquement à la question suivante
-    effect(() => {
-      const temps = this.timerService.tempsRestant();
-
-      if (temps === 0) {
-        untracked(() => {
-          if (this.estExamen() && this.commence()) {
-            this.questionSuivante();
-          }
-        });
-      }
+      if (!this.quizService.charge()) return;
+      const trouve = this.quizService.getParId(this.quizId, this.mode);
+      // Une fois le quiz chargé on ne le remplace plus
+      if (trouve && !untracked(this.quiz)) this.quiz.set(trouve);
     });
   }
 
   ngOnInit(): void {
-    if (!this.estExamen()) {
-      const id = this.route.snapshot.paramMap.get('id');
-
-      if (!id) {
-        this.router.navigate(['/catalogue']);
-        return;
-      }
-
-      this.quizId.set(id);
+    // Tentative déjà ouverte (page rechargée…) ou terminée : on soumet et on montre le résultat
+    if (this.tentativeUnique && this.resultats.tentative(this.utilisateur.id, this.quizId)) {
+      this.allerAuResultat(this.resultats.soumettre(this.utilisateur.id, this.quizId));
+      return;
     }
-
     this.quizService.charger();
   }
 
-  demarrerQuiz(): void {
-    const nom = this.pseudo().trim();
-
-    if (!nom) return;
-
-    localStorage.setItem('quizmaster.pseudo', nom);
+  demarrer(): void {
+    if (this.tentativeUnique && this.resultats.tentative(this.utilisateur.id, this.quizId)) {
+      this.allerAuResultat(this.resultats.soumettre(this.utilisateur.id, this.quizId));
+      return;
+    }
     this.commence.set(true);
+    this.focus.actif.set(true);
+    this.sauverTentative();
+    this.lancerChrono();
   }
 
   choisirReponse(index: number): void {
-    if (this.verrouille()) return;
-
+    if (this.corrige() || this.termine) return;
     const nouvelles = [...this.reponses()];
-
     nouvelles[this.indexQuestion()] = index;
-
     this.reponses.set(nouvelles);
+    this.sauverTentative();
+  }
 
-    // TD : on valide tout de suite et on affiche la correction.
-    // Examen : on enregistre juste le choix (modifiable), sans correction.
-    if (!this.estExamen()) {
-      this.valide.set(true);
-      this.timerService.stop();
+  precedente(): void {
+    if (!this.estExamen && this.indexQuestion() > 0) this.indexQuestion.update(i => i - 1);
+  }
+
+  suivante(): void {
+    if (this.termine) return;
+    if (this.derniere()) {
+      this.terminer();
+      return;
+    }
+    this.indexQuestion.update(i => i + 1);
+    this.sauverTentative();
+    this.lancerChrono();
+  }
+
+  // ---- Anti-triche (examen) : une sortie = une question passée ----
+
+  @HostListener('window:blur')
+  @HostListener('document:visibilitychange')
+  quitterFenetre(): void {
+    if (!this.estExamen || !this.commence() || this.termine || this.dehors) return;
+    if (document.visibilityState === 'visible' && document.hasFocus()) return;
+    this.dehors = true; // blur + visibilitychange = une seule pénalité
+    this.sorties.update(n => n + 1);
+    this.suivante();
+  }
+
+  @HostListener('window:focus')
+  revenir(): void {
+    this.dehors = false;
+  }
+
+  // Fermeture ou rechargement pendant l'examen : la tentative est soumise en l'état
+  @HostListener('window:pagehide')
+  pageFermee(): void {
+    if (this.tentativeUnique && this.commence() && !this.termine) {
+      this.termine = true;
+      this.resultats.soumettre(this.utilisateur.id, this.quizId);
     }
   }
 
-  
-questionSuivante(): void {
-  const q = this.quiz();
-
-  if (!q) return;
-
-  this.timerService.stop();
-  this.valide.set(false);
-
-  if (this.indexQuestion() < q.questions.length - 1) {
-    this.indexQuestion.update(i => i + 1);
-  } else {
-    this.terminerQuiz();
-  }
-}
-
-terminerQuiz(): void {
-  const q = this.quiz();
-
-  if (!q) return;
-
-  const details = q.questions.map((question, index) => {
-    const choix = this.reponses()[index] ?? null;
-
-    return {
-      questionId: question.id,
-      indexChoisi: choix,
-      estCorrecte: choix === question.indexBonneReponse
-    };
-  });
-
-  const score = details.filter(d => d.estCorrecte).length;
-
-  const resultat: Resultat = {
-    id: crypto.randomUUID(),
-    quizId: q.id,
-    quizTitre: q.titre,
-    pseudo: this.pseudo().trim() || 'Joueur',
-    score: score,
-    total: q.questions.length,
-    tauxReussite: (score / q.questions.length) * 100,
-    date: new Date().toISOString(),
-    details: details,
-    mode: this.mode()
-  };
-
-  // Sauvegarder le résultat courant
-  localStorage.setItem(
-    'quizmaster.resultat-courant',
-    JSON.stringify(resultat)
-  );
-
-  // Ajouter le résultat à l'historique
-  const historique = JSON.parse(
-    localStorage.getItem('quizmaster.historique') || '[]'
-  ) as Resultat[];
-
-  historique.unshift(resultat);
-
-  localStorage.setItem(
-    'quizmaster.historique',
-    JSON.stringify(historique)
-  );
-
-  this.router.navigate(['/resultats']);
-}
-
-
   ngOnDestroy(): void {
+    this.pageFermee(); // bouton « retour » du navigateur, déconnexion…
     this.timerService.stop();
+    this.focus.actif.set(false);
+  }
+
+  private lancerChrono(): void {
+    if (this.estExamen) {
+      this.timerService.demarrer(SECONDES_PAR_QUESTION, () => this.suivante());
+    }
+  }
+
+  private sauverTentative(): void {
+    if (!this.tentativeUnique) return;
+    const existante = this.resultats.tentative(this.utilisateur.id, this.quizId);
+    if (existante?.statut === 'terminee') { // soumise depuis un autre onglet
+      this.termine = true;
+      this.allerAuResultat(existante.resultatId);
+      return;
+    }
+    const tentative: Tentative = {
+      userId: this.utilisateur.id, pseudo: this.utilisateur.nom, quiz: this.quiz()!,
+      statut: 'en_cours', reponses: this.reponses(), sorties: this.sorties()
+    };
+    this.resultats.sauverTentative(tentative);
+  }
+
+  private terminer(): void {
+    this.termine = true;
+    this.timerService.stop();
+
+    let id: string | undefined;
+    if (this.tentativeUnique) {
+      const t = this.resultats.tentative(this.utilisateur.id, this.quizId)!;
+      this.resultats.sauverTentative({ ...t, reponses: this.reponses(), sorties: this.sorties() });
+      id = this.resultats.soumettre(this.utilisateur.id, this.quizId);
+    } else {
+      id = this.resultats.enregistrer(this.quiz()!, this.mode, this.utilisateur.id,
+        this.utilisateur.nom, this.reponses(), this.sorties()).id;
+    }
+    this.allerAuResultat(id);
+  }
+
+  private allerAuResultat(id: string | undefined): void {
+    this.router.navigate(id ? ['/resultats', id] : ['/historique'], { replaceUrl: true });
   }
 }

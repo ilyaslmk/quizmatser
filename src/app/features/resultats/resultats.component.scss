@@ -11,4 +11,7 @@
   &.correct .answer-status { color: var(--success); }
   &.incorrect .answer-status { color: var(--danger); } }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
-.score-card { background: var(--ink); color: #fff; strong, h2 { color: var(--accent); } }
+.score-card { background: var(--ink); --primary: var(--aqua); color: #fff; strong, h2 { color: var(--accent); } }
+.attendue { color: var(--success); font-weight: 500; }
+.justification { color: var(--muted); font-size: .9rem; }
+.sorties { color: var(--danger) !important; }

@@ -11,6 +11,14 @@
     <h2>{{ 'creer.infos' | t }}</h2>
 
     <div class="form-group">
+      <label>{{ 'creer.label_type' | t }}</label>
+      <select [(ngModel)]="type" [disabled]="!!idModifie()">
+        <option value="td">TD</option>
+        <option value="examen">{{ 'exam.badge' | t }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
       <label>{{ 'creer.label_titre' | t }}</label>
       <input
         type="text"
@@ -36,13 +44,6 @@
         </select>
       </div>
 
-      <div class="form-group">
-        <label>{{ 'creer.label_temps' | t }}</label>
-        <input
-          type="number"
-          [(ngModel)]="tempsParQuestion"
-          min="5">
-      </div>
     </div>
 
   </div>
@@ -82,6 +83,11 @@
       }
     </div>
 
+    <div class="form-group">
+      <label>{{ 'creer.label_explication' | t }}</label>
+      <textarea [(ngModel)]="explication"></textarea>
+    </div>
+
     <button class="add-button" (click)="ajouterQuestion()">
       {{ 'creer.btn_ajouter' | t }}
     </button>
@@ -116,5 +122,27 @@
     (click)="enregistrerQuiz()">
     {{ 'creer.enregistrer' | t }}
   </button>
+
+  @if (idModifie(); as id) {
+    <button class="btn-secondary annuler" (click)="vider()">{{ 'creer.annuler' | t }} <code dir="ltr">{{ id }}</code></button>
+  }
+
+  <div class="form-card">
+    <h2>{{ 'creer.gestion' | t }}</h2>
+    @for (quiz of mesQuiz(); track quiz.id) {
+      <div class="question-item">
+        <div>
+          <strong>{{ quiz.titre }}</strong>
+          <p><code dir="ltr">{{ quiz.id }}</code></p>
+        </div>
+        <div class="item-actions">
+          <button class="btn-secondary" (click)="modifier(quiz)">{{ 'creer.modifier' | t }}</button>
+          <button class="delete-button" (click)="supprimer(quiz)">{{ 'creer.supprimer' | t }}</button>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty-message">{{ 'creer.gestion_vide' | t }}</p>
+    }
+  </div>
 
 </div>

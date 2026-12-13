@@ -1,4 +1,3 @@
-
 [
   {
     "id": "quiz-1",
@@ -12,23 +11,49 @@
         "id": 1,
         "enonce": "Quelle est la capitale du Maroc ?",
         "reponses": [
-          { "id": 1, "texte": "Rabat" },
-          { "id": 2, "texte": "Casablanca" },
-          { "id": 3, "texte": "Marrakech" },
-          { "id": 4, "texte": "Fès" }
+          {
+            "id": 1,
+            "texte": "Rabat"
+          },
+          {
+            "id": 2,
+            "texte": "Casablanca"
+          },
+          {
+            "id": 3,
+            "texte": "Marrakech"
+          },
+          {
+            "id": 4,
+            "texte": "Fès"
+          }
         ],
-        "indexBonneReponse": 0
+        "indexBonneReponse": 0,
+        "explication": "Rabat est la capitale administrative et politique du Maroc ; Casablanca en est la capitale économique."
       },
       {
         "id": 2,
         "enonce": "Combien de continents existe-t-il ?",
         "reponses": [
-          { "id": 1, "texte": "4" },
-          { "id": 2, "texte": "5" },
-          { "id": 3, "texte": "7" },
-          { "id": 4, "texte": "9" }
+          {
+            "id": 1,
+            "texte": "4"
+          },
+          {
+            "id": 2,
+            "texte": "5"
+          },
+          {
+            "id": 3,
+            "texte": "7"
+          },
+          {
+            "id": 4,
+            "texte": "9"
+          }
         ],
-        "indexBonneReponse": 2
+        "indexBonneReponse": 2,
+        "explication": "Le modèle à 7 continents compte l'Afrique, l'Amérique du Nord, l'Amérique du Sud, l'Antarctique, l'Asie, l'Europe et l'Océanie."
       }
     ]
   },
@@ -44,23 +69,49 @@
         "id": 1,
         "enonce": "Que signifie HTML ?",
         "reponses": [
-          { "id": 1, "texte": "HyperText Markup Language" },
-          { "id": 2, "texte": "HighText Machine Language" },
-          { "id": 3, "texte": "HyperTool Multi Language" },
-          { "id": 4, "texte": "HomeText Markup Language" }
+          {
+            "id": 1,
+            "texte": "HyperText Markup Language"
+          },
+          {
+            "id": 2,
+            "texte": "HighText Machine Language"
+          },
+          {
+            "id": 3,
+            "texte": "HyperTool Multi Language"
+          },
+          {
+            "id": 4,
+            "texte": "HomeText Markup Language"
+          }
         ],
-        "indexBonneReponse": 0
+        "indexBonneReponse": 0,
+        "explication": "HTML signifie HyperText Markup Language : un langage de balisage qui structure les pages web."
       },
       {
         "id": 2,
         "enonce": "Quel langage est utilisé avec Angular ?",
         "reponses": [
-          { "id": 1, "texte": "Python" },
-          { "id": 2, "texte": "TypeScript" },
-          { "id": 3, "texte": "PHP" },
-          { "id": 4, "texte": "C" }
+          {
+            "id": 1,
+            "texte": "Python"
+          },
+          {
+            "id": 2,
+            "texte": "TypeScript"
+          },
+          {
+            "id": 3,
+            "texte": "PHP"
+          },
+          {
+            "id": 4,
+            "texte": "C"
+          }
         ],
-        "indexBonneReponse": 1
+        "indexBonneReponse": 1,
+        "explication": "Angular est écrit en TypeScript, un sur-ensemble typé de JavaScript."
       }
     ]
   },
@@ -76,24 +127,50 @@
         "id": 1,
         "enonce": "Quelle est la formule chimique de l'eau ?",
         "reponses": [
-          { "id": 1, "texte": "CO2" },
-          { "id": 2, "texte": "O2" },
-          { "id": 3, "texte": "H2O" },
-          { "id": 4, "texte": "NaCl" }
+          {
+            "id": 1,
+            "texte": "CO2"
+          },
+          {
+            "id": 2,
+            "texte": "O2"
+          },
+          {
+            "id": 3,
+            "texte": "H2O"
+          },
+          {
+            "id": 4,
+            "texte": "NaCl"
+          }
         ],
-        "indexBonneReponse": 2
+        "indexBonneReponse": 2,
+        "explication": "Une molécule d'eau contient deux atomes d'hydrogène et un atome d'oxygène : H2O."
       },
       {
         "id": 2,
         "enonce": "Quelle planète est la plus proche du Soleil ?",
         "reponses": [
-          { "id": 1, "texte": "Mars" },
-          { "id": 2, "texte": "Vénus" },
-          { "id": 3, "texte": "Terre" },
-          { "id": 4, "texte": "Mercure" }
+          {
+            "id": 1,
+            "texte": "Mars"
+          },
+          {
+            "id": 2,
+            "texte": "Vénus"
+          },
+          {
+            "id": 3,
+            "texte": "Terre"
+          },
+          {
+            "id": 4,
+            "texte": "Mercure"
+          }
         ],
-        "indexBonneReponse": 3
+        "indexBonneReponse": 3,
+        "explication": "Mercure est la première planète à partir du Soleil, avant Vénus, la Terre et Mars."
       }
     ]
   }
-]
+]
